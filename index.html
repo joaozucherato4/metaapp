@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MetaApp protótipo</title>
+<meta name="claude:search" content="Protótipo mobile first de um gerenciador de anúncios Meta para usar só pelo celular. Mostra lista de campanhas com métricas, criação guiada em campanha, conjunto e anúncio com Bid Cap, posicionamentos manuais e desligamento dos aprimoramentos automáticos, além de públicos, pixel e regras. Tela cheia no celular e layout com barra lateral no computador, branco, preto e vermelhão.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4eeea);--mut:light-dark(#6b6460,#a69c96);--line:light-dark(#e8e2de,#2e2522);--card:light-dark(#f6f3f1,#1d1613);--acc:#ff4a1c;--ok:#16a34a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1240px;margin:auto;padding:24px 16px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.intro{position:sticky;top:24px}}
+h1{font:800 clamp(36px,6vw,52px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+.intro p{max-width:60ch;color:var(--mut)}
+.intro ul{padding-left:18px}.big{background:var(--acc);color:#fff;padding:20px;border-radius:4px;margin-top:20px}
+.big b{font:800 40px/1 "Sofia Sans Condensed",sans-serif;display:block}
+.phone{border:10px solid #111;border-radius:40px;height:820px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);width:100%;max-width:400px;margin:auto}
+header.top{padding:max(14px,env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+header.top h2{font-size:18px;margin:0;flex:1}
+.acct{font-size:13px;color:var(--mut)}
+main{flex:1;overflow-y:auto;padding:12px 14px 20px}
+nav.tabs{padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+nav.tabs button{background:none;border:0;padding:10px 0 12px;font:600 12px "Instrument Sans";color:var(--mut);min-height:52px}
+nav.tabs button.on{color:var(--acc)}nav.tabs svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:600;min-height:44px;width:100%}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.chips button{flex:none;border:1px solid var(--line);background:none;border-radius:99px;padding:8px 12px;font-size:14px;min-height:40px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.kpi{background:var(--card);border-radius:12px;padding:10px 12px}.kpi small{color:var(--mut);font-size:13px}.kpi b{display:block;font-size:20px}
+.row{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;cursor:pointer}
+.row .n{font-weight:600;font-size:15px;overflow-wrap:anywhere}.row .m{font-size:13px;color:var(--mut);grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}
+.tg{position:relative;width:46px;height:28px;flex:none}.tg input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer}
+.tg span{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s}.tg span::after{content:"";position:absolute;width:22px;height:22px;top:3px;left:3px;background:#fff;border-radius:50%;transition:.2s}
+.tg input:checked+span{background:var(--acc)}.tg input:checked+span::after{left:21px}.tg input:focus-visible+span{outline:2px solid var(--ink)}
+.sec{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.sec h3{margin:0 0 6px;font-size:15px}.sec p{margin:0 0 8px;font-size:13px;color:var(--mut)}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.f+select,.f+input,input.i,select.i{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px;min-height:44px}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.opt:first-of-type{border-top:0}.opt div{flex:1}.opt small{display:block;color:var(--mut);font-size:12px}
+.steps{display:flex;gap:4px;margin-bottom:12px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--acc)}
+.clean{border:2px solid var(--acc);border-radius:14px;padding:12px;margin-bottom:12px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--card)}.tag.on{background:#16a34a22;color:var(--ok)}
+.back{background:none;border:0;font-size:22px;min-width:44px;min-height:44px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+:focus-visible{outline:2px solid var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* app real: tela cheia no celular, layout com barra lateral no desktop */
+.intro{display:none}
+.wrap{display:block;max-width:none;padding:0}
+.phone{border:0;border-radius:0;height:100dvh;max-height:none;max-width:none}
+@media(min-width:900px){
+.phone{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+header.top{grid-column:2;padding:20px 32px}header.top h2{font-size:26px}
+nav.tabs{grid-row:1/3;grid-column:1;order:-1;display:flex;flex-direction:column;border:0;background:#111;padding:24px 12px;gap:4px}
+nav.tabs::before{content:"MetaApp";font:800 30px "Sofia Sans Condensed",sans-serif;color:#fff;padding:0 12px 20px}
+nav.tabs button{display:flex;align-items:center;gap:12px;padding:12px;font-size:15px;color:#bbb;border-radius:10px;text-align:left}
+nav.tabs button svg{margin:0}nav.tabs button.on{background:var(--acc);color:#fff}
+main{grid-column:2;padding:8px 32px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-content:start}
+main>*{grid-column:1/-1}main>.sec,main>.clean{grid-column:auto;margin:0}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi b{font-size:26px}
+.row{grid-template-columns:minmax(0,1fr) auto;padding:16px 8px}.row:hover{background:var(--card)}
+main>div[style*="display:flex"]{max-width:480px}
+}
+</style></head><body>
+<div class="wrap">
+<section class="intro">
+<h1>Todo o Gerenciador de Anúncios, no polegar</h1>
+<p>Protótipo navegável de um app web mobile first para quem só tem celular. Toque nas abas embaixo do aparelho: campanhas, criação guiada, relatórios, públicos e pixel, e a aba Conta, que configura tudo do zero: BM, página, Instagram, conta de anúncio, pixel com API de conversões e domínio.</p>
+<ul>
+<li>Campanha: objetivo, CBO, orçamento, <b>Bid Cap, Cost Cap, ROAS mínimo</b>, agendamento, limite de gasto, teste A/B.</li>
+<li>Conjunto: evento de otimização, atribuição, públicos, <b>posicionamentos manuais</b>, expansões Advantage desligáveis, programação por horário.</li>
+<li>Anúncio: identidade, mídia, textos, UTMs, pixel e <b>cada aprimoramento automático com chave própria</b>.</li>
+<li>Botão <b>Configuração limpa</b>: desliga tudo que a Meta deixa ligado em 1 toque.</li>
+</ul>
+<div class="big"><b>1 toque</b>para criar a campanha já no seu padrão de treinamento</div>
+<p class="note">Dados de exemplo. Nada aqui se conecta à Meta ainda.</p>
+</section>
+<div class="phone">
+<header class="top"><button class="back" id="back" hidden aria-label="Voltar">‹</button><h2 id="ttl">Campanhas</h2><span class="acct">BM DOL01 ▾</span></header>
+<main id="m"></main>
+<nav class="tabs" id="tabs"></nav>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic={camp:'<path d="M4 6h16M4 12h16M4 18h10"/>',add:'<path d="M12 5v14M5 12h14"/>',rep:'<path d="M5 20V10M12 20V4M19 20v-7"/>',aud:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 4a3 3 0 0 1 0 6M21 20c0-3-2-5-4-5.5"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const T=[['camp','Campanhas'],['add','Criar'],['rep','Relatórios'],['aud','Ativos'],['more','Conta']];
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${p}</svg>`;
+const tg=(id,on)=>`<label class="tg"><input type="checkbox" id="${id}" ${on?'checked':''}><span></span></label>`;
+const opt=(id,t,s,on)=>`<div class="opt"><div>${t}${s?`<small>${s}</small>`:''}</div>${tg(id,on)}</div>`;
+const sel=(l,o)=>`<label class="f">${l}</label><select>${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+const inp=(l,v,t='text')=>`<label class="f">${l}</label><input type="${t}" value="${v}">`;
+let camps=[
+{n:'[01/12] [GRP ENG] Vendas BidCap',on:1,g:412.3,v:38,cpa:10.85,roas:1.12,lvl:'Bid Cap US$ 9'},
+{n:'[01/12] [GRP ENG] Vendas CBO aberto',on:1,g:298.1,v:24,cpa:12.42,roas:0.98,lvl:'Menor custo'},
+{n:'[01/12] [GRP ENG] Remarketing',on:0,g:87.4,v:11,cpa:7.95,roas:1.53,lvl:'Cost Cap US$ 8'},
+{n:'[QB PT] Criativos novos',on:1,g:156.0,v:9,cpa:17.33,roas:0.7,lvl:'Menor custo'}];
+let tab='camp',step=0,stack=[];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+function vCamp(){const g=camps.reduce((a,c)=>a+c.g,0),v=camps.reduce((a,c)=>a+c.v,0);
+return `<div class="chips">${['Hoje','Ontem','7 dias','30 dias','Personalizado'].map((x,i)=>`<button class="${i==0?'on':''}">${x}</button>`).join('')}</div>
+<div class="kpis"><div class="kpi"><small>Gasto</small><b>US$ ${g.toFixed(2)}</b></div><div class="kpi"><small>Compras</small><b>${v}</b></div><div class="kpi"><small>CPA</small><b>US$ ${(g/v).toFixed(2)}</b></div><div class="kpi"><small>ROAS</small><b>1,06</b></div></div>
+<div class="chips"><button class="on">Campanhas</button><button>Conjuntos</button><button>Anúncios</button><button>Filtros</button><button>Colunas</button></div>
+${camps.map((c,i)=>`<div class="row" data-c="${i}"><div class="n">${c.n}</div>${tg('c'+i,c.on)}<div class="m"><span>US$ ${c.g.toFixed(2)}</span><span>${c.v} compras</span><span>CPA ${c.cpa.toFixed(2)}</span><span class="tag ${c.on?'on':''}">${c.on?'Ativa':'Pausada'}</span></div></div>`).join('')}
+<p class="note">Toque numa campanha para editar. Arraste para os lados nos filtros. Dados de exemplo.</p>`}
+function vDetail(i){const c=camps[i];return `<div class="sec"><h3>${c.n}</h3><p>${c.lvl} · orçamento US$ 150/dia</p>
+<div class="kpis"><div class="kpi"><small>CPM</small><b>US$ 18,40</b></div><div class="kpi"><small>CTR link</small><b>1,9%</b></div><div class="kpi"><small>Custo/IC</small><b>US$ 3,10</b></div><div class="kpi"><small>Frequência</small><b>1,4</b></div></div></div>
+<div class="sec"><h3>Ações rápidas</h3>
+<div class="chips"><button>Duplicar</button><button>Editar orçamento</button><button>Trocar lance</button><button>Regras</button><button>Excluir</button></div>
+${inp('Orçamento diário (US$)','150','number')}${inp('Lance máximo, Bid Cap (US$)','9.00','number')}
+<div style="margin-top:12px"><button class="btn" data-save>Salvar alterações</button></div></div>
+<div class="sec"><h3>Conjuntos</h3>${['CJ 01 Aberto BR/US','CJ 02 Interesses inglês','CJ 03 LAL 1% compradores'].map((x,j)=>`<div class="opt"><div>${x}<small>US$ ${(60-j*12).toFixed(2)} · ${9-j*2} compras</small></div>${tg('cj'+j,j<2)}</div>`).join('')}</div>`}
+const S=['Campanha','Conjunto','Anúncio','Revisar'];
+function vCreate(){let b='';
+if(step==0)b=`<div class="clean"><div class="opt"><div><b>Configuração limpa</b><small>Desligado = padrão da Meta. Ligado desliga Advantage+, expansões, aprimoramentos criativos e Audience Network</small></div>${tg('clean',0)}</div></div>
+<div class="sec"><h3>Campanha</h3>${inp('Nome','[13/12] [GRP ENG] Vendas')}${sel('Objetivo',['Vendas','Leads','Engajamento','Tráfego','Reconhecimento','Promoção do app'])}${sel('Configuração',['Campanha de vendas Advantage+ (padrão)','Campanha manual de vendas'])}
+${opt('cbo','Orçamento da campanha (CBO)','Advantage campaign budget',1)}${sel('Tipo de orçamento',['Diário','Vitalício'])}${inp('Valor (US$)','100','number')}
+${sel('Estratégia de lance',['Maior volume (padrão)','Cost Cap (meta de custo)','Bid Cap (limite de lance)','ROAS mínimo','Maior valor'])}${inp('Valor do lance (só para Cost Cap, Bid Cap ou ROAS)','','number')}</div>
+<div class="sec"><h3>Avançado</h3>${opt('cat','Categoria especial de anúncio','Crédito, emprego, moradia, política',0)}${opt('lim','Limite de gasto da campanha','',0)}${opt('ab','Teste A/B','Compara criativos, públicos ou posicionamentos',0)}${opt('ag','Agendar início e fim','',0)}</div>`;
+if(step==1)b=`<div class="sec"><h3>Conversão</h3>${sel('Local da conversão',['Site','App','Site e app','WhatsApp','Messenger','Formulário'])}${sel('Pixel / conjunto de dados',['Pixel GRP ENG','Pixel QB Portugal'])}${sel('Evento',['Compra','Iniciar finalização','Lead','Adicionar ao carrinho'])}
+${sel('Janela de atribuição',['7 dias clique ou 1 dia visualização','1 dia clique','7 dias clique','1 dia clique ou 1 dia visualização'])}${sel('Contagem',['Todas','Uma por clique'])}</div>
+<div class="sec"><h3>Público</h3>${opt('adv','Público Advantage+','Deixa a Meta expandir livremente',1)}${inp('Localização','Mundo todo, exceto BR')}<div class="chips" style="margin-top:8px"><button class="on">18 a 65+</button><button>Todos os gêneros</button><button>Idiomas</button><button>Excluir públicos</button></div>
+${opt('det','Expansão do detalhamento','Advantage detailed targeting',1)}${opt('lal','Expansão de semelhantes','Advantage lookalike',1)}${opt('cus','Públicos personalizados','Nenhum selecionado',0)}</div>
+<div class="sec"><h3>Posicionamentos</h3>${opt('advp','Posicionamentos Advantage+','Automático em tudo',1)}
+${[['Feed Facebook',1],['Feed Instagram',1],['Reels Instagram',1],['Stories Instagram',1],['Reels Facebook',0],['Audience Network',0],['Messenger',0],['Threads',0],['Explorar',0],['Coluna da direita',0]].map((x,i)=>opt('p'+i,x[0],'',1)).join('')}
+${sel('Dispositivos',['Todos','Só celular','Só computador'])}</div>
+<div class="sec"><h3>Programação e limites</h3>${opt('dp','Programação por horário','Exige orçamento vitalício',0)}${opt('ml','Limite de gasto do conjunto','Mínimo e máximo',0)}${opt('bc','Lance no conjunto','Sobrescreve o da campanha',0)}</div>`;
+if(step==2)b=`<div class="sec"><h3>Identidade</h3>${sel('Página do Facebook',['GRP ENG','Quiet Book'])}${sel('Conta do Instagram',['@grpeng','Usar a página'])}${opt('pid','Anúncio com parceria','',0)}</div>
+<div class="sec"><h3>Mídia e texto</h3>${sel('Formato',['Imagem ou vídeo único','Carrossel','Coleção','Post existente'])}<div style="margin:10px 0"><button class="btn ghost">Enviar da galeria do celular</button></div>
+${inp('Texto principal','Fale inglês sem travar em 30 dias')}${inp('Título','Comece hoje por US$ 10')}${sel('Botão (CTA)',['Comprar agora','Saiba mais','Inscreva-se','Enviar mensagem'])}${inp('URL do site','https://exemplo.com/checkout')}${inp('Parâmetros UTM','utm_source=FB&utm_campaign={{campaign.name}}')}</div>
+<div class="sec"><h3>Aprimoramentos criativos Advantage+</h3><p>Cada um com chave própria. Vêm ligados por padrão, como na Meta. A configuração limpa desliga todos.</p>
+${['Melhorias visuais (brilho, contraste)','Sobreposições de texto','Música automática','Expandir imagem','Variações de texto','Animação de imagem','Modelo de imagem','Gerar fundo com IA','Comentários relevantes','Destacar descrição','Traduzir texto','Mostrar produtos do catálogo','Cartões do site (site extensions)'].map((x,i)=>opt('e'+i,x,'',1)).join('')}</div>
+<div class="sec"><h3>Rastreamento</h3>${opt('px','Eventos do site (pixel)','',1)}${opt('ofl','Eventos offline','',0)}${opt('app','Eventos do app','',0)}</div>`;
+if(step==3)b=`<div class="sec"><h3>Resumo</h3>${[['Objetivo','Vendas'],['Lance','Maior volume'],['Orçamento','CBO US$ 100/dia'],['Público','Advantage+'],['Posicionamentos','Advantage+ (todos)'],['Aprimoramentos','Padrão da Meta (ligados)'],['Atribuição','7d clique ou 1d visualização']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small></div></div>`).join('')}</div>
+<div class="sec"><h3>Checagem antes de publicar</h3>${[['Pixel recebendo Compra',1],['Domínio verificado',1],['Método de pagamento ativo',1],['Texto dentro das políticas',1]].map(x=>`<div class="opt"><div>${x[0]}</div><span class="tag on">ok</span></div>`).join('')}</div>`;
+return `<div class="steps">${S.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><p class="acct">${step+1} de 4 · ${S[step]}</p>${b}
+<div style="display:flex;gap:8px">${step?'<button class="btn ghost" id="prev">Voltar</button>':''}<button class="btn" id="next">${step==3?'Publicar campanha':'Continuar'}</button></div>`}
+function vRep(){const d=[['Seg',62],['Ter',80],['Qua',55],['Qui',91],['Sex',74],['Sáb',100],['Dom',68]];
+return `<div class="chips"><button class="on">Últimos 7 dias</button><button>Por hora</button><button>Por posicionamento</button><button>Por idade</button><button>Por país</button><button>Por criativo</button></div>
+<div class="sec"><h3>Compras por dia</h3>${d.map(x=>`<div style="display:grid;grid-template-columns:36px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]}%"></i></div><span>${Math.round(x[1]/4)}</span></div>`).join('')}</div>
+<div class="sec"><h3>Melhores anúncios</h3>${[['AD 07 vídeo depoimento','CPA US$ 8,10',90],['AD 03 carrossel aulas','CPA US$ 10,40',70],['AD 11 imagem oferta','CPA US$ 14,90',45]].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small><div class="bar" style="margin-top:4px"><i style="width:${x[2]}%"></i></div></div></div>`).join('')}</div>
+<div class="sec"><h3>Colunas</h3><p>Escolha as métricas, como no computador: CPM, CTR, Hook rate, Custo por IC, ROAS, frequência, ThruPlay.</p><button class="btn ghost">Personalizar colunas</button></div>
+<div class="sec"><h3>Alertas</h3>${opt('a1','Avisar se CPA passar de US$ 12','Notificação no celular',1)}${opt('a2','Avisar se gasto passar de US$ 50 sem venda','',1)}</div>`}
+function vAud(){return `<div class="chips"><button class="on">Públicos</button><button>Pixel e eventos</button><button>Catálogos</button><button>Mídias</button></div>
+<div class="sec"><h3>Públicos</h3>${['Compradores 180d','Visitou checkout 30d','LAL 1% compradores','Engajou Instagram 365d'].map(x=>`<div class="opt"><div>${x}<small>Pronto · 12 mil a 45 mil pessoas</small></div></div>`).join('')}<div style="margin-top:8px"><button class="btn ghost">Criar público</button></div></div>
+<div class="sec"><h3>Pixel GRP ENG</h3>${[['PageView','12.430','Ativo'],['InitiateCheckout','842','Ativo'],['Purchase','96','Ativo']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]} eventos em 7 dias</small></div><span class="tag on">${x[2]}</span></div>`).join('')}
+<p style="margin-top:8px">Qualidade de correspondência: 7,8 de 10. API de conversões ligada.</p><button class="btn ghost">Testar eventos</button></div>
+<div class="sec"><h3>Regras automáticas</h3>${opt('r1','Pausar anúncio com CPA acima de US$ 15','Verifica a cada 30 min',1)}${opt('r2','Subir orçamento 20% se ROAS acima de 1,5','Uma vez por dia',0)}<div style="margin-top:8px"><button class="btn ghost">Nova regra</button></div></div>`}
+function vMore(){return `<div class="clean"><h3 style="margin:0 0 6px">Configurar do zero</h3><p class="acct">4 de 7 etapas prontas</p><div class="bar" style="margin:6px 0 8px"><i style="width:57%"></i></div>
+${[['Criar Gerenciador de Negócios','Guia passo a passo, abre a Meta',1,'g'],['Criar página do Facebook','Guia passo a passo, abre a Meta',1,'g'],['Conectar Instagram','Aqui no app',1,'a'],['Criar conta de anúncio','Aqui no app',1,'a'],['Criar pixel e API de conversões','Aqui no app',0,'a'],['Verificar domínio','Aqui no app',0,'a'],['Adicionar pagamento','Guia passo a passo, abre a Meta',0,'g']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small></div><span class="tag ${x[2]?'on':''}">${x[2]?'feito':'fazer'}</span></div>`).join('')}</div>
+<div class="sec"><h3>Novo pixel</h3>${inp('Nome do pixel','Pixel Loja Nova')}${inp('Site','https://minhaloja.com')}${opt('capi','Ativar API de conversões','Gera o token para o checkout',1)}${opt('aam','Correspondência avançada automática','',1)}<div style="margin-top:10px"><button class="btn" data-mk="Pixel criado (simulação)">Criar pixel</button></div></div>
+<div class="sec"><h3>Nova conta de anúncio</h3>${inp('Nome','ACC03 Loja Nova')}${sel('Moeda',['USD','BRL','EUR'])}${sel('Fuso horário',['America/Sao_Paulo','UTC','Europe/Lisbon'])}<div style="margin-top:10px"><button class="btn" data-mk="Conta criada (simulação)">Criar conta</button></div></div>
+<div class="sec"><h3>Pessoas</h3>${inp('E-mail para convidar','aluno@exemplo.com','email')}${sel('Acesso',['Anunciante','Analista','Administrador'])}<div style="margin-top:10px"><button class="btn ghost" data-mk="Convite enviado (simulação)">Convidar</button></div></div>
+<div class="sec"><h3>Contas</h3>${['BM DOL01 · US$','BM JZ 01 - ACC02 · R$'].map((x,i)=>`<div class="opt"><div>${x}</div>${i?'':'<span class="tag on">atual</span>'}</div>`).join('')}</div>
+<div class="sec"><h3>Gerenciador de Negócios</h3>${['Permissões e ativos','Páginas e Instagram','Domínios','Pagamentos e faturas','Limite de gasto da conta','Qualidade da conta'].map(x=>`<div class="opt"><div>${x}</div><span>›</span></div>`).join('')}</div>
+<div class="sec"><h3>Meus modelos</h3>${['Configuração limpa padrão','Teste de criativos ABO','Escala Bid Cap'].map(x=>`<div class="opt"><div>${x}</div><span>›</span></div>`).join('')}</div>
+<p class="note">Verificação da empresa e contestações ainda abrem o site da Meta.</p>`}
+function render(){const v={camp:vCamp,add:vCreate,rep:vRep,aud:vAud,more:vMore};const d=stack.length;
+$('#m').innerHTML=d?vDetail(stack[0]):v[tab]();$('#ttl').textContent=d?'Editar campanha':T.find(x=>x[0]==tab)[1];$('#back').hidden=!d;
+$('#tabs').innerHTML=T.map(x=>`<button data-t="${x[0]}" class="${x[0]==tab?'on':''}">${svg(ic[x[0]])}${x[1]}</button>`).join('');$('#m').scrollTop=0}
+document.addEventListener('click',e=>{const t=e.target;
+if(t.closest('.tg'))return;
+const b=t.closest('[data-t]');if(b){tab=b.dataset.t;stack=[];render();return}
+const r=t.closest('[data-c]');if(r){stack=[+r.dataset.c];render();return}
+if(t.id=='back'){stack=[];render();return}
+if(t.id=='next'){if(step==3){step=0;tab='camp';toast('Campanha publicada (simulação)')}else step++;render();return}
+if(t.id=='prev'){step--;render();return}
+if(t.dataset.mk){toast(t.dataset.mk);return}
+if(t.hasAttribute('data-save')){toast('Alterações salvas (simulação)');return}
+const c=t.closest('.chips button');if(c){c.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));c.classList.add('on')}});
+document.addEventListener('change',e=>{const id=e.target.id;
+if(/^c\d+$/.test(id)){camps[+id.slice(1)].on=e.target.checked;toast(e.target.checked?'Campanha ativada':'Campanha pausada');render()}
+if(id=='clean'&&e.target.checked){document.querySelectorAll('#adv,#det,#lal,#advp,[id^=e]:not(#e),#p4,#p5,#p6,#p7,#p8,#p9').forEach(x=>{if(x.type=='checkbox')x.checked=false});toast('Tudo que a Meta liga sozinha foi desligado')}});
+render();
+}
+</script></body></html>
