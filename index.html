@@ -90,6 +90,11 @@ input,select{background:var(--bg)!important;border-color:var(--line)!important;b
 input:focus,select:focus{outline:2px solid var(--acc);border-color:transparent!important}
 @media(min-width:900px){nav.tabs{background:#050605;border-right:1px solid var(--line)}nav.tabs::before{content:"MetaApp";font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--acc)}
 nav.tabs button{color:#8b948f}nav.tabs button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}}
+
+.steps button{flex:1;border:0;background:none;padding:0 0 6px;font-size:12px;color:var(--mut);border-bottom:4px solid var(--line);min-height:40px;text-align:left}
+.steps button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+.acts{position:sticky;bottom:-20px;display:flex;gap:8px;padding:12px 0 16px;background:linear-gradient(transparent,var(--bg) 30%)}
+@media(min-width:900px){.acts{max-width:480px}}
 </style></head><body>
 <div class="wrap">
 <section class="intro">
@@ -164,8 +169,8 @@ ${['Melhorias visuais (brilho, contraste)','Sobreposições de texto','Música a
 <div class="sec"><h3>Rastreamento</h3>${opt('px','Eventos do site (pixel)','',1)}${opt('ofl','Eventos offline','',0)}${opt('app','Eventos do app','',0)}</div>`;
 if(step==3)b=`<div class="sec"><h3>Resumo</h3>${[['Objetivo','Vendas'],['Lance','Maior volume'],['Orçamento','CBO US$ 100/dia'],['Público','Advantage+'],['Posicionamentos','Advantage+ (todos)'],['Aprimoramentos','Padrão da Meta (ligados)'],['Atribuição','7d clique ou 1d visualização']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small></div></div>`).join('')}</div>
 <div class="sec"><h3>Checagem antes de publicar</h3>${[['Pixel recebendo Compra',1],['Domínio verificado',1],['Método de pagamento ativo',1],['Texto dentro das políticas',1]].map(x=>`<div class="opt"><div>${x[0]}</div><span class="tag on">ok</span></div>`).join('')}</div>`;
-return `<div class="steps">${S.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><p class="acct">${step+1} de 4 · ${S[step]}</p>${b}
-<div style="display:flex;gap:8px">${step?'<button class="btn ghost" id="prev">Voltar</button>':''}<button class="btn" id="next">${step==3?'Publicar campanha':'Continuar'}</button></div>`}
+return `<div class="steps">${S.map((_,i)=>`<button data-step="${i}" aria-label="Ir para ${S[i]}" class="${i<=step?'on':''}">${S[i]}</button>`).join('')}</div><p class="acct">${step+1} de 4 · ${S[step]}</p>${b}
+<div class="acts">${step?'<button class="btn ghost" id="prev">‹ Voltar</button>':''}<button class="btn" id="next">${step==3?'Publicar campanha':'Continuar'}</button></div>`}
 function vRep(){const d=[['Seg',62],['Ter',80],['Qua',55],['Qui',91],['Sex',74],['Sáb',100],['Dom',68]];
 return `<div class="chips"><button class="on">Últimos 7 dias</button><button>Por hora</button><button>Por posicionamento</button><button>Por idade</button><button>Por país</button><button>Por criativo</button></div>
 <div class="sec"><h3>Compras por dia</h3>${d.map(x=>`<div style="display:grid;grid-template-columns:36px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]}%"></i></div><span>${Math.round(x[1]/4)}</span></div>`).join('')}</div>
@@ -187,13 +192,14 @@ ${[['Criar Gerenciador de Negócios','Guia passo a passo, abre a Meta',1,'g'],['
 <div class="sec"><h3>Meus modelos</h3>${['Configuração limpa padrão','Teste de criativos ABO','Escala Bid Cap'].map(x=>`<div class="opt"><div>${x}</div><span>›</span></div>`).join('')}</div>
 <p class="note">Verificação da empresa e contestações ainda abrem o site da Meta.</p>`}
 function render(){const v={camp:vCamp,add:vCreate,rep:vRep,aud:vAud,more:vMore};const d=stack.length;
-$('#m').innerHTML=d?vDetail(stack[0]):v[tab]();$('#ttl').textContent=d?'Editar campanha':T.find(x=>x[0]==tab)[1];$('#back').hidden=!d;
+$('#m').innerHTML=d?vDetail(stack[0]):v[tab]();$('#ttl').textContent=d?'Editar campanha':T.find(x=>x[0]==tab)[1];$('#back').hidden=!(d||(tab=='add'&&step>0));
 $('#tabs').innerHTML=T.map(x=>`<button data-t="${x[0]}" class="${x[0]==tab?'on':''}">${svg(ic[x[0]])}${x[1]}</button>`).join('');$('#m').scrollTop=0}
 document.addEventListener('click',e=>{const t=e.target;
 if(t.closest('.tg'))return;
 const b=t.closest('[data-t]');if(b){tab=b.dataset.t;stack=[];render();return}
 const r=t.closest('[data-c]');if(r){stack=[+r.dataset.c];render();return}
-if(t.id=='back'){stack=[];render();return}
+if(t.id=='back'){if(stack.length)stack=[];else if(step>0)step--;render();return}
+const st=t.closest('[data-step]');if(st){step=+st.dataset.step;render();return}
 if(t.id=='next'){if(step==3){step=0;tab='camp';toast('Campanha publicada (simulação)')}else step++;render();return}
 if(t.id=='prev'){step--;render();return}
 if(t.dataset.mk){toast(t.dataset.mk);return}
