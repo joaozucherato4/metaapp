@@ -95,6 +95,13 @@ nav.tabs button{color:#8b948f}nav.tabs button.on{background:color-mix(in srgb,va
 .steps button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
 .acts{position:sticky;bottom:-20px;display:flex;gap:8px;padding:12px 0 16px;background:linear-gradient(transparent,var(--bg) 30%)}
 @media(min-width:900px){.acts{max-width:480px}}
+
+#sheet{position:fixed;inset:0;z-index:20}.sh-bg{position:absolute;inset:0;background:#000a}
+.sh-p{position:absolute;left:0;right:0;bottom:0;max-height:80dvh;display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:6px 16px 0;animation:up .2s}
+.sh-h{display:flex;align-items:center;justify-content:space-between;font-size:17px}.sh-b{overflow-y:auto;flex:1}
+.sh-o{cursor:pointer}.sh-o input{width:22px;height:22px;accent-color:var(--acc)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:900px){.sh-p{left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);width:440px;border-radius:22px;border:1px solid var(--line);animation:none}}
 </style></head><body>
 <div class="wrap">
 <section class="intro">
@@ -155,7 +162,7 @@ ${sel('Estratégia de lance',['Maior volume (padrão)','Cost Cap (meta de custo)
 <div class="sec"><h3>Avançado</h3>${opt('cat','Categoria especial de anúncio','Crédito, emprego, moradia, política',0)}${opt('lim','Limite de gasto da campanha','',0)}${opt('ab','Teste A/B','Compara criativos, públicos ou posicionamentos',0)}${opt('ag','Agendar início e fim','',0)}</div>`;
 if(step==1)b=`<div class="sec"><h3>Conversão</h3>${sel('Local da conversão',['Site','App','Site e app','WhatsApp','Messenger','Formulário'])}${sel('Pixel / conjunto de dados',['Pixel GRP ENG','Pixel QB Portugal'])}${sel('Evento',['Compra','Iniciar finalização','Lead','Adicionar ao carrinho'])}
 ${sel('Janela de atribuição',['7 dias clique ou 1 dia visualização','1 dia clique','7 dias clique','1 dia clique ou 1 dia visualização'])}${sel('Contagem',['Todas','Uma por clique'])}</div>
-<div class="sec"><h3>Público</h3>${opt('adv','Público Advantage+','Deixa a Meta expandir livremente',1)}${inp('Localização','Mundo todo, exceto BR')}<div class="chips" style="margin-top:8px"><button class="on">18 a 65+</button><button>Todos os gêneros</button><button>Idiomas</button><button>Excluir públicos</button></div>
+<div class="sec"><h3>Público</h3>${opt('adv','Público Advantage+','Deixa a Meta expandir livremente',1)}<label class="f">Localização</label><button class="btn ghost" data-sh="Localização" style="text-align:left">Brasil</button><div class="chips" style="margin-top:8px"><button data-sh="Idade">18 a 65+</button><button data-sh="Gênero">Todos os gêneros</button><button data-sh="Idiomas">Todos os idiomas</button><button data-sh="Excluir públicos">Excluir públicos</button><button data-sh="Incluir públicos">Incluir públicos</button><button data-sh="Interesses">Interesses</button></div>
 ${opt('det','Expansão do detalhamento','Advantage detailed targeting',1)}${opt('lal','Expansão de semelhantes','Advantage lookalike',1)}${opt('cus','Públicos personalizados','Nenhum selecionado',0)}</div>
 <div class="sec"><h3>Posicionamentos</h3>${opt('advp','Posicionamentos Advantage+','Automático em tudo',1)}
 ${[['Feed Facebook',1],['Feed Instagram',1],['Reels Instagram',1],['Stories Instagram',1],['Reels Facebook',0],['Audience Network',0],['Messenger',0],['Threads',0],['Explorar',0],['Coluna da direita',0]].map((x,i)=>opt('p'+i,x[0],'',1)).join('')}
@@ -204,10 +211,40 @@ if(t.id=='next'){if(step==3){step=0;tab='camp';toast('Campanha publicada (simula
 if(t.id=='prev'){step--;render();return}
 if(t.dataset.mk){toast(t.dataset.mk);return}
 if(t.hasAttribute('data-save')){toast('Alterações salvas (simulação)');return}
+const sb=t.closest('[data-sh]')||t.closest('.chips button');if(sb&&SH[sb.dataset.sh||sb.textContent]){openSheet(sb.dataset.sh||sb.textContent,sb);return}
 const c=t.closest('.chips button');if(c){c.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));c.classList.add('on')}});
 document.addEventListener('change',e=>{const id=e.target.id;
 if(/^c\d+$/.test(id)){camps[+id.slice(1)].on=e.target.checked;toast(e.target.checked?'Campanha ativada':'Campanha pausada');render()}
 if(id=='clean'&&e.target.checked){document.querySelectorAll('#adv,#det,#lal,#advp,[id^=e]:not(#e),#p4,#p5,#p6,#p7,#p8,#p9').forEach(x=>{if(x.type=='checkbox')x.checked=false});toast('Tudo que a Meta liga sozinha foi desligado')}});
+
+const SH={
+'Idade':{t:'range'},
+'Gênero':{t:'one',i:['Todos','Homens','Mulheres']},
+'Idiomas':{t:'multi',i:['Todos os idiomas','Português (Brasil)','Português (Portugal)','Inglês (todos)','Espanhol (todos)','Francês','Alemão','Italiano']},
+'Excluir públicos':{t:'multi',i:['Compradores 180d','Visitou checkout 30d','Engajou Instagram 365d','LAL 1% compradores']},
+'Incluir públicos':{t:'multi',i:['Compradores 180d','Visitou checkout 30d','Engajou Instagram 365d','LAL 1% compradores']},
+'Interesses':{t:'multi',s:1,i:['Aprendizado de idiomas','Língua inglesa','Viagens internacionais','Educação online','Duolingo','Intercâmbio','Netflix','Empreendedorismo']},
+'Localização':{t:'multi',s:1,i:['Brasil','Portugal','Estados Unidos','Mundo todo','América Latina','Europa','São Paulo (estado)','Excluir: Brasil']},
+'Filtros':{t:'multi',i:['Ativas','Pausadas','Com gasto','Em aprendizado','Com erro','Nome contém GRP ENG']},
+'Colunas':{t:'multi',i:['Gasto','Compras','CPA','ROAS','CPM','CTR (link)','Custo por IC','Frequência','Hook rate','ThruPlay','Alcance','Orçamento']},
+'Personalizado':{t:'one',i:['Hoje','Ontem','Últimos 3 dias','Últimos 14 dias','Este mês','Mês passado','Máximo']},
+'Editar orçamento':{t:'one',i:['+10%','+20%','+30%','-20%','Definir valor exato']},
+'Trocar lance':{t:'one',i:['Maior volume (padrão)','Cost Cap','Bid Cap','ROAS mínimo']},
+'Duplicar':{t:'one',i:['1 cópia','2 cópias','5 cópias','Duplicar para outra conta']},
+'Regras':{t:'multi',i:['Pausar se CPA > US$ 15','Subir 20% se ROAS > 1,5','Avisar se gastar US$ 50 sem venda']},
+'Excluir':{t:'one',i:['Sim, excluir campanha','Não, só pausar']}};
+let cur=null;
+const sh=document.createElement('div');sh.id='sheet';sh.hidden=true;document.body.append(sh);
+function openSheet(k,btn){const d=SH[k];cur={k,btn,d};
+let body=d.t=='range'?`<label class="f">Idade mínima</label><select id="amin">${Array.from({length:48},(_,i)=>`<option ${i==0?'selected':''}>${i+18}</option>`).join('')}</select><label class="f">Idade máxima</label><select id="amax">${Array.from({length:48},(_,i)=>`<option ${i==47?'selected':''}>${i+18==65?'65+':i+18}</option>`).join('')}</select>`
+:(d.s?`<input class="i" id="shq" placeholder="Pesquisar" style="margin-bottom:8px">`:'')+d.i.map((x,i)=>`<label class="opt sh-o"><div>${x}</div><input type="${d.t=='one'?'radio':'checkbox'}" name="sho" value="${x}" ${i==0&&d.t=='one'?'checked':''}></label>`).join('');
+sh.innerHTML=`<div class="sh-bg" data-close></div><div class="sh-p" role="dialog" aria-label="${k}"><div class="sh-h"><b>${k}</b><button class="back" data-close aria-label="Fechar">✕</button></div><div class="sh-b">${body}</div><div class="acts"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="shok">Aplicar</button></div></div>`;sh.hidden=false}
+sh.addEventListener('input',e=>{if(e.target.id=='shq'){const q=e.target.value.toLowerCase();sh.querySelectorAll('.sh-o').forEach(o=>o.hidden=!o.textContent.toLowerCase().includes(q))}});
+sh.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('[data-close]')){sh.hidden=true;return}
+if(e.target.id=='shok'){const{k,btn,d}=cur;let v;
+if(d.t=='range')v=`${$('#amin').value} a ${$('#amax').value}`;else{v=[...sh.querySelectorAll('input[name=sho]:checked')].map(x=>x.value);v=v.length>2?v.slice(0,2).join(', ')+` +${v.length-2}`:v.join(', ')||'Nenhum'}
+if(btn.dataset.sh){btn.textContent=k=='Excluir públicos'||k=='Incluir públicos'||k=='Interesses'?`${k}: ${v}`:v;btn.classList.add('on')}
+sh.hidden=true;toast(`${k}: ${v}`)}});
 render();
 }
 </script></body></html>
