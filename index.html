@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MetaApp protótipo</title>
+<title>EasyMeta</title>
 <meta name="claude:search" content="Protótipo mobile first de um gerenciador de anúncios Meta para usar só pelo celular. Mostra lista de campanhas com métricas, criação guiada em campanha, conjunto e anúncio com Bid Cap, posicionamentos manuais e desligamento dos aprimoramentos automáticos, além de públicos, pixel e regras. Tela cheia no celular e layout com barra lateral no computador, preto e verde, estilo escuro moderno.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .phone{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 header.top{grid-column:2;padding:20px 32px}header.top h2{font-size:26px}
 nav.tabs{grid-row:1/3;grid-column:1;order:-1;display:flex;flex-direction:column;border:0;background:#111;padding:24px 12px;gap:4px}
-nav.tabs::before{content:"MetaApp";font:800 30px "Plus Jakarta Sans",sans-serif;color:#fff;padding:0 12px 20px}
+nav.tabs::before{content:"EasyMeta";font:800 30px "Plus Jakarta Sans",sans-serif;color:#fff;padding:0 12px 20px}
 nav.tabs button{display:flex;align-items:center;gap:12px;padding:12px;font-size:15px;color:#bbb;border-radius:10px;text-align:left}
 nav.tabs button svg{margin:0}nav.tabs button.on{background:var(--acc);color:#fff}
 main{grid-column:2;padding:8px 32px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-content:start}
@@ -88,7 +88,7 @@ nav.tabs{background:var(--bg)}nav.tabs button.on{color:var(--acc)}
 .toast{background:var(--acc);color:var(--on);font-weight:600;border-radius:14px}
 input,select{background:var(--bg)!important;border-color:var(--line)!important;border-radius:12px!important}
 input:focus,select:focus{outline:2px solid var(--acc);border-color:transparent!important}
-@media(min-width:900px){nav.tabs{background:#050605;border-right:1px solid var(--line)}nav.tabs::before{content:"MetaApp";font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--acc)}
+@media(min-width:900px){nav.tabs{background:#050605;border-right:1px solid var(--line)}nav.tabs::before{content:"EasyMeta";font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--acc)}
 nav.tabs button{color:#8b948f}nav.tabs button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}}
 
 .steps button{flex:1;border:0;background:none;padding:0 0 6px;font-size:12px;color:var(--mut);border-bottom:4px solid var(--line);min-height:40px;text-align:left}
@@ -102,149 +102,220 @@ nav.tabs button{color:#8b948f}nav.tabs button.on{background:color-mix(in srgb,va
 .sh-o{cursor:pointer}.sh-o input{width:22px;height:22px;accent-color:var(--acc)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media(min-width:900px){.sh-p{left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);width:440px;border-radius:22px;border:1px solid var(--line);animation:none}}
+</style><style>
+.li{display:flex;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit;min-height:52px}
+.sec .li:first-of-type,.sec h3+.li,.sec p+.li{border-top:0}
+.li div{flex:1}.li small{display:block;color:var(--mut);font-size:12px}.li .ch{color:var(--mut);font-size:20px}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);flex:none}
+.ico svg{width:20px;height:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.thumb{aspect-ratio:1;border-radius:12px;display:grid;place-items:end start;padding:6px;font-size:11px;color:#fff;font-weight:600}
+.adp{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.adp .im{aspect-ratio:1;background:linear-gradient(135deg,#0f5132,#1fdf64 60%,#0a0b0a);display:grid;place-items:center;font:800 26px "Plus Jakarta Sans";color:#fff;text-align:center;padding:20px}
+.adp .tx{padding:10px 12px;font-size:14px}.adp .cta{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:13px}
+.live{font-size:13px;font-family:ui-monospace,monospace}.live div{padding:6px 0;border-top:1px solid var(--line)}
+.hero{border-radius:18px;padding:16px;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card) 70%);border:1px solid var(--line);margin-bottom:12px}
+.hero b{font-size:28px;font-weight:800;display:block;letter-spacing:-.02em}
+textarea.i{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font:16px "Plus Jakarta Sans";color:inherit;min-height:90px}
 </style></head><body>
-<div class="wrap">
-<section class="intro">
-<h1>Todo o Gerenciador de Anúncios, no polegar</h1>
-<p>Protótipo navegável de um app web mobile first para quem só tem celular. Toque nas abas embaixo do aparelho: campanhas, criação guiada, relatórios, públicos e pixel, e a aba Conta, que configura tudo do zero: BM, página, Instagram, conta de anúncio, pixel com API de conversões e domínio.</p>
-<ul>
-<li>Campanha: objetivo, CBO, orçamento, <b>Bid Cap, Cost Cap, ROAS mínimo</b>, agendamento, limite de gasto, teste A/B.</li>
-<li>Conjunto: evento de otimização, atribuição, públicos, <b>posicionamentos manuais</b>, expansões Advantage desligáveis, programação por horário.</li>
-<li>Anúncio: identidade, mídia, textos, UTMs, pixel e <b>cada aprimoramento automático com chave própria</b>.</li>
-<li>Botão <b>Configuração limpa</b>: desliga tudo que a Meta deixa ligado em 1 toque.</li>
-</ul>
-<div class="big"><b>1 toque</b>para criar a campanha já no seu padrão de treinamento</div>
-<p class="note">Dados de exemplo. Nada aqui se conecta à Meta ainda.</p>
-</section>
-<div class="phone">
-<header class="top"><button class="back" id="back" hidden aria-label="Voltar">‹</button><h2 id="ttl">Campanhas</h2><span class="acct">BM DOL01 ▾</span></header>
+<div class="wrap"><div class="phone">
+<header class="top"><button class="back" id="back" hidden aria-label="Voltar">‹</button><h2 id="ttl">Campanhas</h2><button class="acct" data-sh="Conta de anúncio" id="acc">BM DOL01 ▾</button></header>
 <main id="m"></main>
 <nav class="tabs" id="tabs"></nav>
-</div>
-</div>
+</div></div>
 <div class="toast" id="toast"></div>
+<div id="sheet" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s);
-const ic={camp:'<path d="M4 6h16M4 12h16M4 18h10"/>',add:'<path d="M12 5v14M5 12h14"/>',rep:'<path d="M5 20V10M12 20V4M19 20v-7"/>',aud:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 4a3 3 0 0 1 0 6M21 20c0-3-2-5-4-5.5"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
-const T=[['camp','Campanhas'],['add','Criar'],['rep','Relatórios'],['aud','Ativos'],['more','Conta']];
-const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${p}</svg>`;
+const P={camp:'<path d="M4 6h16M4 12h16M4 18h10"/>',add:'<path d="M12 5v14M5 12h14"/>',rep:'<path d="M5 20V10M12 20V4M19 20v-7"/>',aud:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 4a3 3 0 0 1 0 6M21 20c0-3-2-5-4-5.5"/>',more:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',px:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/>',rule:'<path d="M4 7h10M4 17h6M18 4v6M15 7h6M14 17h6"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/>',cat:'<path d="M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4"/>',ab:'<path d="M6 20 10 4l4 16M7.5 14h5M17 4v16"/>',bm:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/>',pay:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',dom:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',star:'<path d="m12 3 3 6 6 .9-4.5 4.3 1 6.3L12 17l-5.5 3 1-6.3L3 9.9 9 9z"/>',ok:'<path d="m5 12 5 5 9-10"/>'};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const tg=(id,on)=>`<label class="tg"><input type="checkbox" id="${id}" ${on?'checked':''}><span></span></label>`;
 const opt=(id,t,s,on)=>`<div class="opt"><div>${t}${s?`<small>${s}</small>`:''}</div>${tg(id,on)}</div>`;
 const sel=(l,o)=>`<label class="f">${l}</label><select>${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
-const inp=(l,v,t='text')=>`<label class="f">${l}</label><input type="${t}" value="${v}">`;
+const inp=(l,v,t='text',ph='')=>`<label class="f">${l}</label><input type="${t}" value="${v}" placeholder="${ph}">`;
+const ta=(l,v)=>`<label class="f">${l}</label><textarea class="i">${v}</textarea>`;
+const pick=(l,k,v)=>`<label class="f">${l}</label><button class="btn ghost" data-sh="${k}" style="text-align:left;font-weight:500">${v}</button>`;
+const li=(t,s,go,ic)=>`<button class="li" ${go?`data-go="${go}"`:''}>${ic?`<span class="ico">${svg(P[ic])}</span>`:''}<div>${t}${s?`<small>${s}</small>`:''}</div>${go?'<span class="ch">›</span>':''}</button>`;
+const sec=(h,b,p)=>`<div class="sec">${h?`<h3>${h}</h3>`:''}${p?`<p>${p}</p>`:''}${b}</div>`;
+const act=(l,mk,g)=>`<div class="acts"><button class="btn${g?' ghost':''}" data-mk="${mk}">${l}</button></div>`;
+const kp=a=>`<div class="kpis">${a.map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`;
+const chips=(a,k)=>`<div class="chips">${a.map((x,i)=>`<button class="${i==0?'on':''}" ${k&&k[i]?`data-sh="${k[i]}"`:''}>${x}</button>`).join('')}</div>`;
+const money=n=>'US$ '+n.toFixed(2).replace('.',',');
+
 let camps=[
-{n:'[01/12] [GRP ENG] Vendas BidCap',on:1,g:412.3,v:38,cpa:10.85,roas:1.12,lvl:'Bid Cap US$ 9'},
-{n:'[01/12] [GRP ENG] Vendas CBO aberto',on:1,g:298.1,v:24,cpa:12.42,roas:0.98,lvl:'Menor custo'},
-{n:'[01/12] [GRP ENG] Remarketing',on:0,g:87.4,v:11,cpa:7.95,roas:1.53,lvl:'Cost Cap US$ 8'},
-{n:'[QB PT] Criativos novos',on:1,g:156.0,v:9,cpa:17.33,roas:0.7,lvl:'Menor custo'}];
-let tab='camp',step=0,stack=[];
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
-function vCamp(){const g=camps.reduce((a,c)=>a+c.g,0),v=camps.reduce((a,c)=>a+c.v,0);
-return `<div class="chips">${['Hoje','Ontem','7 dias','30 dias','Personalizado'].map((x,i)=>`<button class="${i==0?'on':''}">${x}</button>`).join('')}</div>
-<div class="kpis"><div class="kpi"><small>Gasto</small><b>US$ ${g.toFixed(2)}</b></div><div class="kpi"><small>Compras</small><b>${v}</b></div><div class="kpi"><small>CPA</small><b>US$ ${(g/v).toFixed(2)}</b></div><div class="kpi"><small>ROAS</small><b>1,06</b></div></div>
-<div class="chips"><button class="on">Campanhas</button><button>Conjuntos</button><button>Anúncios</button><button>Filtros</button><button>Colunas</button></div>
-${camps.map((c,i)=>`<div class="row" data-c="${i}"><div class="n">${c.n}</div>${tg('c'+i,c.on)}<div class="m"><span>US$ ${c.g.toFixed(2)}</span><span>${c.v} compras</span><span>CPA ${c.cpa.toFixed(2)}</span><span class="tag ${c.on?'on':''}">${c.on?'Ativa':'Pausada'}</span></div></div>`).join('')}
-<p class="note">Toque numa campanha para editar. Arraste para os lados nos filtros. Dados de exemplo.</p>`}
-function vDetail(i){const c=camps[i];return `<div class="sec"><h3>${c.n}</h3><p>${c.lvl} · orçamento US$ 150/dia</p>
-<div class="kpis"><div class="kpi"><small>CPM</small><b>US$ 18,40</b></div><div class="kpi"><small>CTR link</small><b>1,9%</b></div><div class="kpi"><small>Custo/IC</small><b>US$ 3,10</b></div><div class="kpi"><small>Frequência</small><b>1,4</b></div></div></div>
-<div class="sec"><h3>Ações rápidas</h3>
-<div class="chips"><button>Duplicar</button><button>Editar orçamento</button><button>Trocar lance</button><button>Regras</button><button>Excluir</button></div>
-${inp('Orçamento diário (US$)','150','number')}${inp('Lance máximo, Bid Cap (US$)','9.00','number')}
-<div style="margin-top:12px"><button class="btn" data-save>Salvar alterações</button></div></div>
-<div class="sec"><h3>Conjuntos</h3>${['CJ 01 Aberto BR/US','CJ 02 Interesses inglês','CJ 03 LAL 1% compradores'].map((x,j)=>`<div class="opt"><div>${x}<small>US$ ${(60-j*12).toFixed(2)} · ${9-j*2} compras</small></div>${tg('cj'+j,j<2)}</div>`).join('')}</div>`}
-const S=['Campanha','Conjunto','Anúncio','Revisar'];
-function vCreate(){let b='';
-if(step==0)b=`<div class="clean"><div class="opt"><div><b>Configuração limpa</b><small>Desligado = padrão da Meta. Ligado desliga Advantage+, expansões, aprimoramentos criativos e Audience Network</small></div>${tg('clean',0)}</div></div>
-<div class="sec"><h3>Campanha</h3>${inp('Nome','[13/12] [GRP ENG] Vendas')}${sel('Objetivo',['Vendas','Leads','Engajamento','Tráfego','Reconhecimento','Promoção do app'])}${sel('Configuração',['Campanha de vendas Advantage+ (padrão)','Campanha manual de vendas'])}
-${opt('cbo','Orçamento da campanha (CBO)','Advantage campaign budget',1)}${sel('Tipo de orçamento',['Diário','Vitalício'])}${inp('Valor (US$)','100','number')}
-${sel('Estratégia de lance',['Maior volume (padrão)','Cost Cap (meta de custo)','Bid Cap (limite de lance)','ROAS mínimo','Maior valor'])}${inp('Valor do lance (só para Cost Cap, Bid Cap ou ROAS)','','number')}</div>
-<div class="sec"><h3>Avançado</h3>${opt('cat','Categoria especial de anúncio','Crédito, emprego, moradia, política',0)}${opt('lim','Limite de gasto da campanha','',0)}${opt('ab','Teste A/B','Compara criativos, públicos ou posicionamentos',0)}${opt('ag','Agendar início e fim','',0)}</div>`;
-if(step==1)b=`<div class="sec"><h3>Conversão</h3>${sel('Local da conversão',['Site','App','Site e app','WhatsApp','Messenger','Formulário'])}${sel('Pixel / conjunto de dados',['Pixel GRP ENG','Pixel QB Portugal'])}${sel('Evento',['Compra','Iniciar finalização','Lead','Adicionar ao carrinho'])}
-${sel('Janela de atribuição',['7 dias clique ou 1 dia visualização','1 dia clique','7 dias clique','1 dia clique ou 1 dia visualização'])}${sel('Contagem',['Todas','Uma por clique'])}</div>
-<div class="sec"><h3>Público</h3>${opt('adv','Público Advantage+','Deixa a Meta expandir livremente',1)}<label class="f">Localização</label><button class="btn ghost" data-sh="Localização" style="text-align:left">Brasil</button><div class="chips" style="margin-top:8px"><button data-sh="Idade">18 a 65+</button><button data-sh="Gênero">Todos os gêneros</button><button data-sh="Idiomas">Todos os idiomas</button><button data-sh="Excluir públicos">Excluir públicos</button><button data-sh="Incluir públicos">Incluir públicos</button><button data-sh="Interesses">Interesses</button></div>
-${opt('det','Expansão do detalhamento','Advantage detailed targeting',1)}${opt('lal','Expansão de semelhantes','Advantage lookalike',1)}${opt('cus','Públicos personalizados','Nenhum selecionado',0)}</div>
-<div class="sec"><h3>Posicionamentos</h3>${opt('advp','Posicionamentos Advantage+','Automático em tudo',1)}
-${[['Feed Facebook',1],['Feed Instagram',1],['Reels Instagram',1],['Stories Instagram',1],['Reels Facebook',0],['Audience Network',0],['Messenger',0],['Threads',0],['Explorar',0],['Coluna da direita',0]].map((x,i)=>opt('p'+i,x[0],'',1)).join('')}
-${sel('Dispositivos',['Todos','Só celular','Só computador'])}</div>
-<div class="sec"><h3>Programação e limites</h3>${opt('dp','Programação por horário','Exige orçamento vitalício',0)}${opt('ml','Limite de gasto do conjunto','Mínimo e máximo',0)}${opt('bc','Lance no conjunto','Sobrescreve o da campanha',0)}</div>`;
-if(step==2)b=`<div class="sec"><h3>Identidade</h3>${sel('Página do Facebook',['GRP ENG','Quiet Book'])}${sel('Conta do Instagram',['@grpeng','Usar a página'])}${opt('pid','Anúncio com parceria','',0)}</div>
-<div class="sec"><h3>Mídia e texto</h3>${sel('Formato',['Imagem ou vídeo único','Carrossel','Coleção','Post existente'])}<div style="margin:10px 0"><button class="btn ghost">Enviar da galeria do celular</button></div>
-${inp('Texto principal','Fale inglês sem travar em 30 dias')}${inp('Título','Comece hoje por US$ 10')}${sel('Botão (CTA)',['Comprar agora','Saiba mais','Inscreva-se','Enviar mensagem'])}${inp('URL do site','https://exemplo.com/checkout')}${inp('Parâmetros UTM','utm_source=FB&utm_campaign={{campaign.name}}')}</div>
-<div class="sec"><h3>Aprimoramentos criativos Advantage+</h3><p>Cada um com chave própria. Vêm ligados por padrão, como na Meta. A configuração limpa desliga todos.</p>
-${['Melhorias visuais (brilho, contraste)','Sobreposições de texto','Música automática','Expandir imagem','Variações de texto','Animação de imagem','Modelo de imagem','Gerar fundo com IA','Comentários relevantes','Destacar descrição','Traduzir texto','Mostrar produtos do catálogo','Cartões do site (site extensions)'].map((x,i)=>opt('e'+i,x,'',1)).join('')}</div>
-<div class="sec"><h3>Rastreamento</h3>${opt('px','Eventos do site (pixel)','',1)}${opt('ofl','Eventos offline','',0)}${opt('app','Eventos do app','',0)}</div>`;
-if(step==3)b=`<div class="sec"><h3>Resumo</h3>${[['Objetivo','Vendas'],['Lance','Maior volume'],['Orçamento','CBO US$ 100/dia'],['Público','Advantage+'],['Posicionamentos','Advantage+ (todos)'],['Aprimoramentos','Padrão da Meta (ligados)'],['Atribuição','7d clique ou 1d visualização']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small></div></div>`).join('')}</div>
-<div class="sec"><h3>Checagem antes de publicar</h3>${[['Pixel recebendo Compra',1],['Domínio verificado',1],['Método de pagamento ativo',1],['Texto dentro das políticas',1]].map(x=>`<div class="opt"><div>${x[0]}</div><span class="tag on">ok</span></div>`).join('')}</div>`;
-return `<div class="steps">${S.map((_,i)=>`<button data-step="${i}" aria-label="Ir para ${S[i]}" class="${i<=step?'on':''}">${S[i]}</button>`).join('')}</div><p class="acct">${step+1} de 4 · ${S[step]}</p>${b}
+{n:'[01/12] [GRP ENG] Vendas',on:1,g:412.3,v:38,lvl:'Maior volume',b:150},
+{n:'[01/12] [GRP ENG] Vendas Cost Cap',on:1,g:298.1,v:24,lvl:'Cost Cap US$ 11',b:100},
+{n:'[01/12] [GRP ENG] Remarketing',on:0,g:87.4,v:11,lvl:'Maior volume',b:30},
+{n:'[QB PT] Criativos novos',on:1,g:156.0,v:9,lvl:'Maior volume',b:60}];
+const sets=['CJ 01 Advantage+ aberto','CJ 02 Interesses inglês','CJ 03 Semelhante 1% compradores'];
+const ads=['AD 01 vídeo depoimento','AD 02 carrossel aulas','AD 03 imagem oferta'];
+let auds=[['Compradores 180d','Site · Purchase · 180 dias','4,2 mil'],['Visitou checkout 30d','Site · InitiateCheckout · 30 dias','18 mil'],['Semelhante 1% compradores','Semelhante · Mundo','2,1 mi'],['Engajou Instagram 365d','Instagram · 365 dias','45 mil'],['Lista de clientes jan','Lista de clientes · CSV','3,8 mil']];
+
+/* formulários reaproveitados na criação e na edição */
+const fCamp=()=>`<div class="clean"><div class="opt"><div><b>Configuração limpa</b><small>Desligado = padrão da Meta. Ligado desliga Advantage+, expansões, aprimoramentos e Audience Network</small></div>${tg('clean',0)}</div></div>
+${sec('Campanha',`${inp('Nome','[13/12] [GRP ENG] Vendas')}${sel('Objetivo',['Vendas','Leads','Engajamento','Tráfego','Reconhecimento','Promoção do app'])}${sel('Configuração',['Campanha de vendas Advantage+ (padrão)','Campanha manual de vendas'])}`)}
+${sec('Orçamento e lance',`${opt('cbo','Orçamento da campanha (Advantage)','Distribui entre os conjuntos',1)}${sel('Tipo de orçamento',['Diário','Vitalício'])}${inp('Valor (US$)','100','number')}${sel('Estratégia de lance',['Maior volume (padrão)','Cost Cap (meta de custo)','Bid Cap (limite de lance)','ROAS mínimo','Maior valor'])}${inp('Valor do lance (só para Cost Cap, Bid Cap ou ROAS)','','number')}`)}
+${sec('Avançado',`${opt('cat','Categoria especial de anúncio','Crédito, emprego, moradia, política',0)}${opt('lim','Limite de gasto da campanha','',0)}${opt('ab','Teste A/B','Compara criativos, públicos ou posicionamentos',0)}${opt('ag','Agendar início e fim','',0)}${opt('acl','Regras automáticas nesta campanha','',0)}`)}`;
+const fSet=()=>`${sec('Conversão',`${inp('Nome do conjunto','CJ 01 Advantage+')}${sel('Local da conversão',['Site','App','Site e app','WhatsApp','Messenger','Instagram Direct','Formulário instantâneo','Ligações'])}${sel('Conjunto de dados (pixel)',['Pixel GRP ENG','Pixel QB Portugal'])}${sel('Evento',['Compra','Iniciar finalização','Lead','Adicionar ao carrinho','Cadastro','Conversão personalizada'])}${sel('Meta de desempenho',['Maximizar conversões (padrão)','Maximizar valor das conversões'])}${sel('Janela de atribuição',['7 dias clique ou 1 dia visualização (padrão)','1 dia clique','7 dias clique','1 dia clique ou 1 dia visualização'])}`)}
+${sec('Público',`${opt('adv','Público Advantage+','Deixa a Meta expandir livremente',1)}${pick('Localização','Localização','Brasil')}<div class="chips" style="margin-top:10px"><button data-sh="Idade">18 a 65+</button><button data-sh="Gênero">Todos os gêneros</button><button data-sh="Idiomas">Todos os idiomas</button></div>${pick('Incluir públicos','Incluir públicos','Nenhum')}${pick('Excluir públicos','Excluir públicos','Nenhum')}${pick('Direcionamento detalhado','Interesses','Nenhum (aberto)')}${opt('det','Expansão do detalhamento','',1)}${opt('lal','Expansão de semelhantes','',1)}<div style="margin-top:10px"><button class="btn ghost" data-go="aud-new">Criar público novo</button></div>`)}
+${sec('Posicionamentos',`${opt('advp','Posicionamentos Advantage+','Automático em tudo (padrão)',1)}${['Feed Facebook','Feed Instagram','Reels Instagram','Stories Instagram','Reels Facebook','Stories Facebook','Explorar Instagram','Audience Network','Messenger','Threads','Coluna da direita','Resultados de pesquisa'].map((x,i)=>opt('p'+i,x,'',1)).join('')}${sel('Dispositivos',['Todos (padrão)','Só celular','Só computador'])}${opt('wifi','Só quando conectado ao Wi-Fi','',0)}${pick('Controles de marca','Bloqueio','Inventário expandido (padrão)')}`)}
+${sec('Orçamento, programação e limites',`${sel('Orçamento',['Usar o da campanha','Diário no conjunto','Vitalício no conjunto'])}${inp('Início','2026-12-13','date')}${opt('fim','Definir data de término','',0)}${opt('dp','Programação por horário','Exige orçamento vitalício',0)}${opt('ml','Limite de gasto do conjunto','Mínimo e máximo',0)}${opt('bc','Lance no conjunto','Sobrescreve o da campanha',0)}`)}`;
+const fAd=()=>`${sec('Identidade',`${inp('Nome do anúncio','AD 01 vídeo depoimento')}${sel('Página do Facebook',['GRP ENG','Quiet Book'])}${sel('Conta do Instagram',['@grpeng','Usar a página'])}${opt('pid','Anúncio com parceria','Usa o perfil de um criador',0)}`)}
+${sec('Mídia e texto',`${sel('Formato',['Imagem ou vídeo único','Carrossel','Coleção','Post existente do Instagram','Post existente do Facebook'])}<div style="margin:10px 0"><button class="btn ghost" data-go="media">Escolher da biblioteca ou da galeria</button></div>${ta('Texto principal','Fale inglês sem travar em 30 dias.')}<button class="btn ghost" data-mk="Variação de texto adicionada" style="margin-top:6px">+ Adicionar variação de texto</button>${inp('Título','Comece hoje por US$ 10')}${inp('Descrição','Acesso imediato')}${sel('Botão (CTA)',['Comprar agora','Saiba mais','Inscreva-se','Enviar mensagem','Obter oferta','Cadastre-se'])}`)}
+${sec('Destino',`${sel('Destino',['Site','Experiência instantânea','WhatsApp','Messenger','Ligação'])}${inp('URL do site','https://exemplo.com/checkout','url')}${inp('Link de exibição','exemplo.com')}${inp('Parâmetros de URL (UTM)','utm_source=FB&utm_campaign={{campaign.name}}&utm_content={{ad.name}}')}<button class="btn ghost" data-mk="UTMs do UTMFlow aplicadas" style="margin-top:8px">Usar UTMs padrão do UTMFlow</button>`)}
+${sec('Aprimoramentos criativos Advantage+','Vêm ligados por padrão, como na Meta. A configuração limpa desliga todos.'.length?`<p>Vêm ligados por padrão, como na Meta. A configuração limpa desliga todos.</p>${['Melhorias visuais (brilho, contraste)','Sobreposições de texto','Música automática','Expandir imagem','Variações de texto','Animação de imagem','Modelo de imagem','Gerar fundo com IA','Comentários relevantes','Destacar descrição','Traduzir texto','Mostrar produtos do catálogo','Cartões do site'].map((x,i)=>opt('e'+i,x,'',1)).join('')}`:'')}
+${sec('Rastreamento',`${opt('px','Eventos do site (pixel GRP ENG)','',1)}${opt('ofl','Eventos offline','',0)}${opt('app','Eventos do app','',0)}`)}`;
+const fRev=()=>sec('Resumo',[['Objetivo','Vendas'],['Lance','Maior volume'],['Orçamento','Campanha US$ 100/dia'],['Público','Advantage+'],['Posicionamentos','Advantage+ (todos)'],['Aprimoramentos','Padrão da Meta (ligados)'],['Atribuição','7d clique ou 1d visualização']].map(x=>li(x[0],x[1])).join(''))+sec('Checagem antes de publicar',[['Pixel recebendo Compra','ok'],['Domínio verificado','ok'],['Pagamento ativo','ok'],['Texto dentro das políticas','ok']].map(x=>`<div class="opt"><div>${x[0]}</div><span class="tag on">${x[1]}</span></div>`).join(''))+sec('',`${opt('rasc','Salvar como rascunho em vez de publicar','',0)}${opt('mod','Salvar como modelo','Reaproveitar em 1 toque',0)}`);
+
+const S=['Campanha','Conjunto','Anúncio','Revisar'];let step=0;
+function vCreate(){return `<div class="steps">${S.map((x,i)=>`<button data-step="${i}" class="${i<=step?'on':''}">${x}</button>`).join('')}</div>${[fCamp,fSet,fAd,fRev][step]()}
 <div class="acts">${step?'<button class="btn ghost" id="prev">‹ Voltar</button>':''}<button class="btn" id="next">${step==3?'Publicar campanha':'Continuar'}</button></div>`}
-function vRep(){const d=[['Seg',62],['Ter',80],['Qua',55],['Qui',91],['Sex',74],['Sáb',100],['Dom',68]];
-return `<div class="chips"><button class="on">Últimos 7 dias</button><button>Por hora</button><button>Por posicionamento</button><button>Por idade</button><button>Por país</button><button>Por criativo</button></div>
-<div class="sec"><h3>Compras por dia</h3>${d.map(x=>`<div style="display:grid;grid-template-columns:36px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]}%"></i></div><span>${Math.round(x[1]/4)}</span></div>`).join('')}</div>
-<div class="sec"><h3>Melhores anúncios</h3>${[['AD 07 vídeo depoimento','CPA US$ 8,10',90],['AD 03 carrossel aulas','CPA US$ 10,40',70],['AD 11 imagem oferta','CPA US$ 14,90',45]].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small><div class="bar" style="margin-top:4px"><i style="width:${x[2]}%"></i></div></div></div>`).join('')}</div>
-<div class="sec"><h3>Colunas</h3><p>Escolha as métricas, como no computador: CPM, CTR, Hook rate, Custo por IC, ROAS, frequência, ThruPlay.</p><button class="btn ghost">Personalizar colunas</button></div>
-<div class="sec"><h3>Alertas</h3>${opt('a1','Avisar se CPA passar de US$ 12','Notificação no celular',1)}${opt('a2','Avisar se gasto passar de US$ 50 sem venda','',1)}</div>`}
-function vAud(){return `<div class="chips"><button class="on">Públicos</button><button>Pixel e eventos</button><button>Catálogos</button><button>Mídias</button></div>
-<div class="sec"><h3>Públicos</h3>${['Compradores 180d','Visitou checkout 30d','LAL 1% compradores','Engajou Instagram 365d'].map(x=>`<div class="opt"><div>${x}<small>Pronto · 12 mil a 45 mil pessoas</small></div></div>`).join('')}<div style="margin-top:8px"><button class="btn ghost">Criar público</button></div></div>
-<div class="sec"><h3>Pixel GRP ENG</h3>${[['PageView','12.430','Ativo'],['InitiateCheckout','842','Ativo'],['Purchase','96','Ativo']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]} eventos em 7 dias</small></div><span class="tag on">${x[2]}</span></div>`).join('')}
-<p style="margin-top:8px">Qualidade de correspondência: 7,8 de 10. API de conversões ligada.</p><button class="btn ghost">Testar eventos</button></div>
-<div class="sec"><h3>Regras automáticas</h3>${opt('r1','Pausar anúncio com CPA acima de US$ 15','Verifica a cada 30 min',1)}${opt('r2','Subir orçamento 20% se ROAS acima de 1,5','Uma vez por dia',0)}<div style="margin-top:8px"><button class="btn ghost">Nova regra</button></div></div>`}
-function vMore(){return `<div class="clean"><h3 style="margin:0 0 6px">Configurar do zero</h3><p class="acct">4 de 7 etapas prontas</p><div class="bar" style="margin:6px 0 8px"><i style="width:57%"></i></div>
-${[['Criar Gerenciador de Negócios','Guia passo a passo, abre a Meta',1,'g'],['Criar página do Facebook','Guia passo a passo, abre a Meta',1,'g'],['Conectar Instagram','Aqui no app',1,'a'],['Criar conta de anúncio','Aqui no app',1,'a'],['Criar pixel e API de conversões','Aqui no app',0,'a'],['Verificar domínio','Aqui no app',0,'a'],['Adicionar pagamento','Guia passo a passo, abre a Meta',0,'g']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small></div><span class="tag ${x[2]?'on':''}">${x[2]?'feito':'fazer'}</span></div>`).join('')}</div>
-<div class="sec"><h3>Novo pixel</h3>${inp('Nome do pixel','Pixel Loja Nova')}${inp('Site','https://minhaloja.com')}${opt('capi','Ativar API de conversões','Gera o token para o checkout',1)}${opt('aam','Correspondência avançada automática','',1)}<div style="margin-top:10px"><button class="btn" data-mk="Pixel criado (simulação)">Criar pixel</button></div></div>
-<div class="sec"><h3>Nova conta de anúncio</h3>${inp('Nome','ACC03 Loja Nova')}${sel('Moeda',['USD','BRL','EUR'])}${sel('Fuso horário',['America/Sao_Paulo','UTC','Europe/Lisbon'])}<div style="margin-top:10px"><button class="btn" data-mk="Conta criada (simulação)">Criar conta</button></div></div>
-<div class="sec"><h3>Pessoas</h3>${inp('E-mail para convidar','aluno@exemplo.com','email')}${sel('Acesso',['Anunciante','Analista','Administrador'])}<div style="margin-top:10px"><button class="btn ghost" data-mk="Convite enviado (simulação)">Convidar</button></div></div>
-<div class="sec"><h3>Contas</h3>${['BM DOL01 · US$','BM JZ 01 - ACC02 · R$'].map((x,i)=>`<div class="opt"><div>${x}</div>${i?'':'<span class="tag on">atual</span>'}</div>`).join('')}</div>
-<div class="sec"><h3>Gerenciador de Negócios</h3>${['Permissões e ativos','Páginas e Instagram','Domínios','Pagamentos e faturas','Limite de gasto da conta','Qualidade da conta'].map(x=>`<div class="opt"><div>${x}</div><span>›</span></div>`).join('')}</div>
-<div class="sec"><h3>Meus modelos</h3>${['Configuração limpa padrão','Teste de criativos ABO','Escala Bid Cap'].map(x=>`<div class="opt"><div>${x}</div><span>›</span></div>`).join('')}</div>
-<p class="note">Verificação da empresa e contestações ainda abrem o site da Meta.</p>`}
-function render(){const v={camp:vCamp,add:vCreate,rep:vRep,aud:vAud,more:vMore};const d=stack.length;
-$('#m').innerHTML=d?vDetail(stack[0]):v[tab]();$('#ttl').textContent=d?'Editar campanha':T.find(x=>x[0]==tab)[1];$('#back').hidden=!(d||(tab=='add'&&step>0));
-$('#tabs').innerHTML=T.map(x=>`<button data-t="${x[0]}" class="${x[0]==tab?'on':''}">${svg(ic[x[0]])}${x[1]}</button>`).join('');$('#m').scrollTop=0}
-document.addEventListener('click',e=>{const t=e.target;
-if(t.closest('.tg'))return;
-const b=t.closest('[data-t]');if(b){tab=b.dataset.t;stack=[];render();return}
-const r=t.closest('[data-c]');if(r){stack=[+r.dataset.c];render();return}
-if(t.id=='back'){if(stack.length)stack=[];else if(step>0)step--;render();return}
-const st=t.closest('[data-step]');if(st){step=+st.dataset.step;render();return}
-if(t.id=='next'){if(step==3){step=0;tab='camp';toast('Campanha publicada (simulação)')}else step++;render();return}
-if(t.id=='prev'){step--;render();return}
-if(t.dataset.mk){toast(t.dataset.mk);return}
-if(t.hasAttribute('data-save')){toast('Alterações salvas (simulação)');return}
-const sb=t.closest('[data-sh]')||t.closest('.chips button');if(sb&&SH[sb.dataset.sh||sb.textContent]){openSheet(sb.dataset.sh||sb.textContent,sb);return}
-const c=t.closest('.chips button');if(c){c.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));c.classList.add('on')}});
-document.addEventListener('change',e=>{const id=e.target.id;
-if(/^c\d+$/.test(id)){camps[+id.slice(1)].on=e.target.checked;toast(e.target.checked?'Campanha ativada':'Campanha pausada');render()}
-if(id=='clean'&&e.target.checked){document.querySelectorAll('#adv,#det,#lal,#advp,[id^=e]:not(#e),#p4,#p5,#p6,#p7,#p8,#p9').forEach(x=>{if(x.type=='checkbox')x.checked=false});toast('Tudo que a Meta liga sozinha foi desligado')}});
+
+/* telas */
+const V={
+camp:{t:'Campanhas',r:()=>{const g=camps.reduce((a,c)=>a+c.g,0),v=camps.reduce((a,c)=>a+c.v,0);
+return `${chips(['Hoje','Ontem','7 dias','30 dias','Personalizado'],[0,0,0,0,'Personalizado'])}
+<div class="hero"><small class="acct" style="border:0;padding:0;background:none">Gasto hoje</small><b>${money(g)}</b><span style="color:var(--acc)">${v} compras · CPA ${money(g/v)}</span></div>
+${chips(['Campanhas','Filtros','Colunas','Ordenar'],[0,'Filtros','Colunas','Ordenar'])}
+${camps.map((c,i)=>`<div class="row" data-go="c:${i}"><div class="n">${c.n}</div>${tg('c'+i,c.on)}<div class="m"><span>${money(c.g)}</span><span>${c.v} compras</span><span>CPA ${money(c.g/c.v)}</span><span class="tag ${c.on?'on':''}">${c.on?'Ativa':'Pausada'}</span></div></div>`).join('')}
+<p class="note">Dados de exemplo. Toque numa campanha para ver conjuntos e anúncios.</p>`}},
+add:{t:'Criar',r:vCreate},
+rep:{t:'Relatórios',r:()=>{const d=[['Seg',62],['Ter',80],['Qua',55],['Qui',91],['Sex',74],['Sáb',100],['Dom',68]];
+return `${chips(['7 dias','Por hora','Posicionamento','Idade e gênero','País','Dispositivo','Criativo'])}
+${kp([['Gasto','US$ 953,80'],['Compras','82'],['CPA','US$ 11,63'],['ROAS','1,06'],['CPM','US$ 18,40'],['CTR link','1,9%']])}
+${sec('Compras por dia',d.map(x=>`<div style="display:grid;grid-template-columns:36px 1fr 30px;gap:8px;align-items:center;font-size:13px;margin:6px 0"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]}%"></i></div><span>${Math.round(x[1]/4)}</span></div>`).join(''))}
+${sec('Melhores anúncios',[['AD 01 vídeo depoimento','CPA US$ 8,10 · hook 34%',90],['AD 02 carrossel aulas','CPA US$ 10,40 · hook 22%',70],['AD 03 imagem oferta','CPA US$ 14,90',45]].map(x=>`<button class="li" data-go="a:0:0:0"><div>${x[0]}<small>${x[1]}</small><div class="bar" style="margin-top:4px"><i style="width:${x[2]}%"></i></div></div><span class="ch">›</span></button>`).join(''))}
+${sec('Ferramentas',li('Personalizar colunas','Escolha as métricas','rep-cols','rep')+li('Comparar períodos','Esta semana x semana passada','rep-cmp','ab')+li('Exportar relatório','CSV para copiar','rep-exp','cat')+li('Alertas','CPA, gasto sem venda, rejeições','alerts','bell'))}`}},
+aud:{t:'Ativos',r:()=>sec('Públicos',li('Públicos','Personalizados, semelhantes e salvos','auds','aud')+li('Criar público','Site, lista, Instagram, vídeo, semelhante','aud-new','aud'))
++sec('Rastreamento',li('Pixel GRP ENG','Ativo · 96 compras em 7 dias','pixel','px')+li('Conversões personalizadas','2 conversões','convs','star')+li('Criar pixel','Com API de conversões','pixel-new','px'))
++sec('Criativos',li('Biblioteca de mídias','Imagens e vídeos da conta','media','img')+li('Catálogos','Produtos para anúncios dinâmicos','catalogs','cat'))
++sec('Automação e testes',li('Regras automáticas','2 regras ativas','rules','rule')+li('Testes A/B','1 teste em andamento','tests','ab'))},
+more:{t:'Conta',r:()=>`<div class="clean"><h3 style="margin:0 0 6px">Configurar do zero</h3><p class="acct" style="border:0;background:none;padding:0">4 de 8 etapas prontas</p><div class="bar" style="margin:8px 0"><i style="width:50%"></i></div>
+${[['Criar Gerenciador de Negócios (BM)','Aqui no app','bm-new',1],['Criar página do Facebook','Guia, abre a Meta','guide:pagina',1],['Conectar Instagram','Aqui no app','ig',1],['Criar conta de anúncio','Aqui no app','acc-new',1],['Criar pixel e API de conversões','Aqui no app','pixel-new',0],['Verificar domínio','Aqui no app','domains',0],['Adicionar pagamento','Guia, abre a Meta','guide:pagamento',0],['Verificar empresa','Guia, abre a Meta','guide:verificacao',0]].map(x=>`<button class="li" data-go="${x[2]}"><span class="ico">${svg(P[x[3]?'ok':'add'])}</span><div>${x[0]}<small>${x[1]}</small></div><span class="tag ${x[3]?'on':''}">${x[3]?'feito':'fazer'}</span></button>`).join('')}</div>
+${sec('Gerenciador de Negócios',li('Contas de anúncio','2 contas','accs','bm')+li('Pessoas e permissões','3 pessoas','people','aud')+li('Páginas','GRP ENG, Quiet Book','pages','bm')+li('Contas do Instagram','@grpeng','ig','img')+li('Domínios','1 verificado, 1 pendente','domains','dom')+li('Parceiros','Agências com acesso','partners','aud'))}
+${sec('Faturamento',li('Pagamentos e faturas','Visa final 4321','billing','pay')+li('Limite de gasto da conta','US$ 5.000 · usado 41%','spend','pay'))}
+${sec('Saúde e preferências',li('Qualidade da conta','Sem restrições','quality','ok')+li('Notificações','Push e e-mail','alerts','bell')+li('Meus modelos','3 modelos de campanha','templates','star'))}`}
+};
+const D={
+c:{t:'Campanha',r:i=>{const c=camps[i];return `<div class="hero"><small class="acct" style="border:0;padding:0;background:none">${c.lvl} · ${money(c.b)}/dia</small><b>${c.n}</b></div>
+${kp([['Gasto',money(c.g)],['Compras',c.v],['CPA',money(c.g/c.v)],['CPM','US$ 18,40'],['CTR link','1,9%'],['Frequência','1,4']])}
+${chips(['Duplicar','Editar orçamento','Trocar lance','Regras','Excluir'],['Duplicar','Editar orçamento','Trocar lance','Regras','Excluir'])}
+${sec('Conjuntos',sets.map((x,j)=>`<button class="li" data-go="s:${i}:${j}"><div>${x}<small>${money(c.g/3+j*5)} · ${Math.max(1,Math.round(c.v/3)-j)} compras</small></div><span class="tag ${j<2?'on':''}">${j<2?'Ativo':'Pausado'}</span><span class="ch">›</span></button>`).join('')+`<div style="margin-top:8px"><button class="btn ghost" data-mk="Novo conjunto criado (simulação)">+ Novo conjunto</button></div>`)}
+${sec('Configurações',li('Editar campanha','Objetivo, orçamento, lance, agendamento','ce:'+i)+li('Histórico de alterações','Quem mudou o quê e quando','hist')+li('Diagnóstico','Aprendizado, entrega, sobreposição','diag'))}`}},
+s:{t:'Conjunto',r:a=>{const[i,j]=a.split(':');return `${kp([['Gasto','US$ 137,40'],['Compras','13'],['CPA','US$ 10,57'],['Status','Aprendizado concluído']])}
+${sec('Anúncios',ads.map((x,k)=>`<button class="li" data-go="a:${i}:${j}:${k}"><div>${x}<small>CPA ${money(8+k*3)}</small></div><span class="tag ${k<2?'on':''}">${k<2?'Ativo':'Pausado'}</span><span class="ch">›</span></button>`).join('')+`<div style="margin-top:8px"><button class="btn ghost" data-mk="Novo anúncio criado (simulação)">+ Novo anúncio</button></div>`)}
+${sec('Ações',chips(['Duplicar','Editar orçamento','Excluir'],['Duplicar','Editar orçamento','Excluir']))}
+${fSet()}${act('Salvar conjunto','Conjunto salvo (simulação)')}`}},
+a:{t:'Anúncio',r:a=>`<div class="adp"><div class="cta" style="border:0"><b>GRP ENG</b><small>Patrocinado</small></div><div class="tx">Fale inglês sem travar em 30 dias.</div><div class="im">Inglês em 30 dias</div><div class="cta"><span>exemplo.com<br><b>Comece hoje por US$ 10</b></span><span class="tag on">Comprar agora</span></div></div>
+${chips(['Feed','Stories','Reels','Explorar'])}
+${kp([['Gasto','US$ 61,20'],['Compras','7'],['Hook rate','34%'],['CTR link','2,4%']])}
+${fAd()}${act('Salvar anúncio','Anúncio salvo (simulação)')}`},
+ce:{t:'Editar campanha',r:()=>fCamp()+act('Salvar campanha','Campanha salva (simulação)')},
+hist:{t:'Histórico',r:()=>sec('',[['Orçamento US$ 120 → 150','Você · hoje 14:02'],['Anúncio AD 03 pausado','Regra automática · hoje 09:30'],['Campanha criada','Você · 01/12']].map(x=>li(x[0],x[1])).join(''))},
+diag:{t:'Diagnóstico',r:()=>sec('Entrega',[['Fase de aprendizado','Concluída · 52 conversões'],['Sobreposição de públicos','Baixa (8%)'],['Fadiga de criativo','AD 03 com frequência alta'],['Pontuação de oportunidade','78 de 100']].map(x=>li(x[0],x[1])).join(''))+act('Ver recomendações','3 recomendações abertas (simulação)',1)},
+auds:{t:'Públicos',r:()=>chips(['Todos','Personalizados','Semelhantes','Salvos'])+sec('',auds.map((x,i)=>li(x[0],`${x[1]} · ${x[2]} pessoas`,'au:'+i,'aud')).join(''))+act('+ Criar público','',0).replace('data-mk=""','data-go="aud-new"')},
+au:{t:'Público',r:i=>{const x=auds[i];return `<div class="hero"><b>${x[0]}</b><span>${x[1]}</span></div>${kp([['Tamanho',x[2]],['Status','Pronto'],['Em uso','2 conjuntos'],['Atualizado','hoje']])}
+${sec('Ações',li('Criar semelhante a partir dele','1% a 10%, escolha o país','aud-form:lal')+li('Editar regras','Evento, período, filtros','aud-form:site')+li('Compartilhar com outra conta','','share-aud'))}${act('Excluir público','Público excluído (simulação)',1)}`}},
+'aud-new':{t:'Criar público',r:()=>sec('Público personalizado',[['Site','Quem visitou páginas ou fez eventos do pixel','site','dom'],['Lista de clientes','CSV com e-mails ou telefones','list','cat'],['Conta do Instagram','Quem interagiu com seu perfil','ig','img'],['Página do Facebook','Quem interagiu com sua página','fb','bm'],['Vídeo','Quem assistiu 3s, 25%, 50%, 75%, 95%','video','img'],['Formulário de cadastro','Quem abriu ou enviou','lead','rule'],['Atividade no app','Eventos do app','app','add'],['Catálogo','Quem viu ou comprou produtos','catalog','cat'],['Eventos offline','Vendas da loja física','offline','pay']].map(x=>li(x[0],x[1],'aud-form:'+x[2],x[3])).join(''))
++sec('Outros',li('Público semelhante','Parecido com seus compradores','aud-form:lal','star')+li('Público salvo','Localização, idade e interesses salvos','aud-form:saved','aud'))},
+'aud-form':{t:'Novo público',r:k=>{const f={
+site:()=>sec('Público de site',`${sel('Origem',['Pixel GRP ENG','Pixel QB Portugal'])}${sel('Evento',['Todos os visitantes','Visitou páginas específicas','Tempo no site (top 25%)','Purchase','InitiateCheckout','AddToCart','Lead'])}${inp('Período (dias, até 180)','30','number')}${inp('URL contém (opcional)','/checkout')}${opt('exc','Excluir quem comprou','',0)}`),
+list:()=>sec('Lista de clientes',`<p>O arquivo é criptografado no celular antes de enviar.</p><input type="file" accept=".csv,.txt" class="i">${sel('Colunas encontradas',['email, telefone, nome','só email'])}${opt('val','Incluir valor do cliente','Melhora o semelhante',0)}`),
+ig:()=>sec('Instagram',`${sel('Conta',['@grpeng'])}${sel('Interação',['Todos que interagiram','Visitaram o perfil','Salvaram post','Mandaram mensagem','Interagiram com anúncio'])}${inp('Período (dias, até 365)','365','number')}`),
+fb:()=>sec('Página do Facebook',`${sel('Página',['GRP ENG','Quiet Book'])}${sel('Interação',['Todos que interagiram','Curtiram ou seguem','Mandaram mensagem'])}${inp('Período (dias)','365','number')}`),
+video:()=>sec('Vídeo',`${sel('Assistiram',['3 segundos','ThruPlay','25%','50%','75%','95%'])}<div style="margin:10px 0"><button class="btn ghost" data-go="media">Escolher vídeos</button></div>${inp('Período (dias)','365','number')}`),
+lead:()=>sec('Formulário',`${sel('Interação',['Abriu o formulário','Abriu e não enviou','Enviou'])}${inp('Período (dias)','90','number')}`),
+app:()=>sec('App',`${sel('App',['Nenhum app conectado'])}`),catalog:()=>sec('Catálogo',`${sel('Catálogo',['Loja GRP'])}${sel('Evento',['Viu','Adicionou ao carrinho','Comprou'])}`),offline:()=>sec('Offline',`${sel('Conjunto de eventos',['Loja física'])}`),
+lal:()=>sec('Semelhante',`${sel('Origem',auds.map(x=>x[0]))}${pick('Países','Localização','Brasil')}<label class="f">Tamanho: 1% a <b id="lv">3</b>%</label><input type="range" min="1" max="10" value="3" id="lr" style="width:100%;accent-color:var(--acc)">${opt('mult','Criar vários (1%, 2%, 3%)','',0)}`),
+saved:()=>sec('Público salvo',`${pick('Localização','Localização','Brasil')}<div class="chips" style="margin-top:10px"><button data-sh="Idade">18 a 65+</button><button data-sh="Gênero">Todos os gêneros</button><button data-sh="Idiomas">Todos os idiomas</button></div>${pick('Interesses','Interesses','Nenhum')}`)}[k]||(()=>'');
+return inp('Nome do público','Novo público')+f()+ta('Descrição (opcional)','')+act('Criar público','Público criado (simulação)')}},
+pixel:{t:'Pixel GRP ENG',r:()=>`${kp([['Correspondência','7,8 / 10'],['Eventos 7d','13.368'],['API de conversões','Ligada'],['Último evento','há 2 min']])}
+${sec('Eventos',[['PageView','12.430'],['ViewContent','3.210'],['InitiateCheckout','842'],['Purchase','96']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]} em 7 dias · navegador e servidor</small></div><span class="tag on">Ativo</span></div>`).join(''))}
+${sec('Ferramentas',li('Testar eventos','Veja eventos chegando ao vivo','px-test','px')+li('API de conversões','Token e integrações','capi','px')+li('Desduplicação','Checar se cada venda vira 1 Purchase','dedup','ok')+li('Conversões personalizadas','','convs','star')+li('Configurações','Correspondência automática, cookies, domínios','px-set','rule'))}`},
+'px-test':{t:'Testar eventos',r:()=>sec('Teste no navegador',`${inp('URL do site','https://exemplo.com','url')}<div style="margin-top:10px"><button class="btn" data-mk="Abrindo site em modo teste (simulação)">Abrir site</button></div>`)+sec('Chegando agora',`<div class="live">${[['22:44:10','PageView','navegador'],['22:44:12','ViewContent','navegador'],['22:44:31','InitiateCheckout','servidor'],['22:45:02','Purchase US$ 10,00','servidor']].map(x=>`<div>${x[0]} · <b>${x[1]}</b> · ${x[2]}</div>`).join('')}</div>`)},
+capi:{t:'API de conversões',r:()=>sec('Token',`<p>Use no seu checkout ou plataforma.</p><input class="i" value="EAAG••••••••••••••Zx" readonly><div class="acts"><button class="btn ghost" data-mk="Token copiado">Copiar</button><button class="btn" data-mk="Novo token gerado">Gerar novo</button></div>`)+sec('Integrações',['OsherPay','Shopify','WordPress / WooCommerce','Hotmart','Kiwify','Eduzz','Stape (GTM servidor)'].map((x,i)=>`<div class="opt"><div>${x}</div><span class="tag ${i==0?'on':''}">${i==0?'conectado':'conectar'}</span></div>`).join(''))},
+dedup:{t:'Desduplicação',r:()=>sec('Últimos 7 dias',`${kp([['Vendas no checkout','82'],['Purchase recebidos','84'],['Duplicados','2'],['Com event_id','98%']])}<p>2 vendas chegaram duas vezes. Confira se o mesmo event_id é enviado pelo navegador e pelo servidor.</p>`)},
+'px-set':{t:'Configurações do pixel',r:()=>sec('',`${opt('am','Correspondência avançada automática','',1)}${opt('ck','Cookies próprios','',1)}${opt('tr','Rastrear cliques em botões','',0)}${inp('Domínios permitidos','exemplo.com')}`)+act('Salvar','Configurações salvas (simulação)')},
+'pixel-new':{t:'Criar pixel',r:()=>sec('Novo conjunto de dados',`${inp('Nome','Pixel Loja Nova')}${inp('Site','https://minhaloja.com','url')}${opt('capi','Ativar API de conversões','Gera o token para o checkout',1)}${opt('aam','Correspondência avançada automática','',1)}${sel('Instalar com',['Integração com parceiro','Código manual (enviar por e-mail ao dev)','Gerenciador de Tags do Google'])}`)+act('Criar pixel','Pixel criado (simulação)')},
+convs:{t:'Conversões personalizadas',r:()=>sec('',li('Compra Quiet Book','Purchase · URL contém quietbook')+li('Lead WhatsApp','Lead · URL contém obrigado'))+sec('Nova conversão',`${inp('Nome','Compra curso X')}${sel('Evento',['Purchase','Lead','PageView','Todos os eventos de URL'])}${inp('URL contém','/obrigado')}${sel('Categoria',['Compra','Lead','Cadastro','Outro'])}${inp('Valor (opcional)','','number')}`)+act('Criar conversão','Conversão criada (simulação)')},
+media:{t:'Biblioteca de mídias',r:()=>chips(['Todos','Imagens','Vídeos','Mais usados'])+`<div class="grid3">${['#0f5132','#1fdf64','#14532d','#065f46','#166534','#0a3d24','#15803d','#052e16','#22c55e'].map((c,i)=>`<button class="thumb" style="background:linear-gradient(140deg,${c},#0a0b0a);border:0" data-mk="Mídia selecionada">${i%3==0?'▶ vídeo':'imagem'} ${i+1}</button>`).join('')}</div>`+`<div class="acts"><label class="btn" style="text-align:center">Enviar da galeria<input type="file" accept="image/*,video/*" multiple hidden></label></div>`},
+catalogs:{t:'Catálogos',r:()=>sec('',li('Loja GRP','12 produtos · feed diário')+li('Quiet Book PT','4 produtos'))+sec('Novo catálogo',`${inp('Nome','Catálogo novo')}${sel('Tipo',['Comércio eletrônico','Viagens','Imóveis','Veículos'])}${sel('Adicionar produtos',['Manualmente','Planilha / feed','Pixel','Shopify ou outra plataforma'])}`)+act('Criar catálogo','Catálogo criado (simulação)')},
+rules:{t:'Regras automáticas',r:()=>sec('',opt('r1','Pausar anúncio com CPA acima de US$ 15','A cada 30 min · ativa',1)+opt('r2','Subir orçamento 20% se ROAS acima de 1,5','1 vez por dia',0)+opt('r3','Avisar se gastar US$ 20 sem venda','Notificação',1))+act('+ Nova regra','',0).replace('data-mk=""','data-go="rule-new"')},
+'rule-new':{t:'Nova regra',r:()=>sec('Regra',`${inp('Nome','Pausar CPA alto')}${sel('Aplicar a',['Todos os anúncios ativos','Todos os conjuntos ativos','Todas as campanhas ativas','Itens selecionados'])}${sel('Ação',['Desativar','Ativar','Aumentar orçamento','Diminuir orçamento','Aumentar lance','Só me avisar'])}${sel('Condição',['CPA','Gasto','ROAS','CPM','CTR','Frequência','Compras'])}${sel('É',['maior que','menor que','entre'])}${inp('Valor','15','number')}<button class="btn ghost" data-mk="Condição adicionada" style="margin-top:8px">+ Outra condição</button>${sel('Período',['Hoje','Últimos 3 dias','Últimos 7 dias','Máximo'])}${sel('Frequência',['Continuamente (a cada 30 min)','Diariamente','Personalizado'])}${opt('nt','Me avisar quando rodar','',1)}`)+act('Criar regra','Regra criada (simulação)')},
+tests:{t:'Testes A/B',r:()=>sec('Em andamento',li('Vídeo x carrossel','Termina em 4 dias · vídeo ganhando 82%'))+sec('Novo teste',`${sel('Testar',['Criativo','Público','Posicionamento','Estratégia de lance','Campanha inteira'])}${sel('Campanhas',camps.map(x=>x.n))}${sel('Métrica de vitória',['Custo por compra','Custo por resultado','CPC'])}${inp('Duração (dias)','7','number')}${opt('stop','Encerrar cedo se houver vencedor','',1)}`)+act('Iniciar teste','Teste iniciado (simulação)')},
+'rep-cols':{t:'Colunas',r:()=>sec('Predefinição',chips(['Desempenho','Vendas','Vídeo','Entrega','Personalizada']))+sec('Métricas',['Gasto','Compras','CPA','ROAS','CPM','CPC','CTR (link)','Custo por IC','Frequência','Alcance','Impressões','Hook rate','Hold rate','ThruPlay','Orçamento','Lance','Status de veiculação','Fim'].map((x,i)=>opt('col'+i,x,'',i<9)).join(''))+act('Salvar colunas','Colunas salvas')},
+'rep-cmp':{t:'Comparar períodos',r:()=>sec('',[['Gasto','US$ 953','US$ 871','+9%'],['Compras','82','70','+17%'],['CPA','US$ 11,63','US$ 12,44','-7%'],['ROAS','1,06','0,98','+8%']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]} agora · ${x[2]} antes</small></div><span class="tag on">${x[3]}</span></div>`).join(''))},
+'rep-exp':{t:'Exportar',r:()=>sec('Relatório',`${sel('Nível',['Campanhas','Conjuntos','Anúncios'])}${sel('Período',['Últimos 7 dias','Últimos 30 dias','Este mês'])}${sel('Detalhar por',['Nada','Dia','Hora','Posicionamento','Idade'])}`)+act('Copiar CSV','CSV copiado (simulação)')+act('Agendar envio por e-mail','Relatório agendado (simulação)',1)},
+alerts:{t:'Alertas e notificações',r:()=>sec('Alertas',opt('a1','CPA acima de US$ 12','',1)+opt('a2','Gasto de US$ 50 sem venda','',1)+opt('a3','Anúncio rejeitado','',1)+opt('a4','Pagamento recusado','',1)+opt('a5','Resumo diário às 8h','',0))+sec('Canais',opt('n1','Push no celular','',1)+opt('n2','E-mail','',0)+opt('n3','WhatsApp','',0))},
+'bm-new':{t:'Criar BM',r:()=>sec('Novo Gerenciador de Negócios',`<p>Criado em nome do seu perfil do Facebook, direto pela API da Meta.</p>${inp('Nome da empresa','Minha Empresa')}${inp('Seu nome','')}${inp('E-mail da empresa','','email','contato@empresa.com')}${sel('Ramo',['Educação','Comércio eletrônico','Serviços','Saúde','Outro'])}${sel('Fuso horário',['America/Sao_Paulo','UTC'])}`)+act('Criar BM','BM criada (simulação)')},
+'acc-new':{t:'Nova conta de anúncio',r:()=>sec('',`${inp('Nome','ACC03 Loja Nova')}${sel('Moeda',['USD','BRL','EUR'])}${sel('Fuso horário',['America/Sao_Paulo','UTC','Europe/Lisbon'])}${sel('Para',['Minha empresa','Um cliente'])}`)+act('Criar conta','Conta criada (simulação)')},
+accs:{t:'Contas de anúncio',r:()=>sec('',li('BM DOL01','US$ · ativa')+li('BM JZ 01 - ACC02','R$ · ativa'))+act('+ Nova conta','',0).replace('data-mk=""','data-go="acc-new"')},
+people:{t:'Pessoas',r:()=>sec('',li('João','Administrador')+li('Editor de vídeo','Anunciante · 1 conta')+li('Analista','Só leitura'))+sec('Convidar',`${inp('E-mail','','email','aluno@exemplo.com')}${sel('Acesso',['Anunciante','Analista','Administrador','Personalizado'])}${pick('Ativos','Ativos','Todas as contas')}`)+act('Enviar convite','Convite enviado (simulação)')},
+pages:{t:'Páginas',r:()=>sec('',li('GRP ENG','Conectada')+li('Quiet Book','Conectada'))+act('Adicionar página existente','Pedido enviado (simulação)',1)+act('Criar página nova (guia)','',1).replace('data-mk=""','data-go="guide:pagina"')},
+ig:{t:'Instagram',r:()=>sec('',li('@grpeng','Conectado à página GRP ENG'))+act('Conectar outra conta','Abrindo login do Instagram (simulação)',1)},
+domains:{t:'Domínios',r:()=>sec('',li('exemplo.com','Verificado')+li('minhaloja.com','Pendente'))+sec('Verificar',`<p>Copie o registro TXT abaixo no DNS do seu domínio.</p><input class="i" readonly value="facebook-domain-verification=ab12cd34ef">`+`<div class="acts"><button class="btn ghost" data-mk="Copiado">Copiar</button><button class="btn" data-mk="Verificando... (simulação)">Verificar</button></div>`)},
+partners:{t:'Parceiros',r:()=>sec('',li('Nenhum parceiro',''))+sec('Dar acesso a parceiro',inp('ID da empresa parceira','','number'))+act('Compartilhar','Acesso compartilhado (simulação)')},
+billing:{t:'Pagamentos',r:()=>kp([['Saldo devedor','US$ 212,40'],['Próxima cobrança','US$ 250']])+sec('Faturas',li('Dez 2026','US$ 1.840,22')+li('Nov 2026','US$ 3.410,90'))+act('Adicionar cartão (abre a Meta)','',1).replace('data-mk=""','data-go="guide:pagamento"')},
+spend:{t:'Limite de gasto',r:()=>sec('',`<div class="bar"><i style="width:41%"></i></div><p style="margin-top:8px">US$ 2.050 de US$ 5.000</p>${inp('Novo limite (US$)','5000','number')}`)+act('Salvar limite','Limite salvo (simulação)')},
+quality:{t:'Qualidade da conta',r:()=>sec('',[['Conta de anúncio','Sem restrições'],['Anúncios rejeitados','0 nos últimos 30 dias'],['Página','Sem problemas']].map(x=>`<div class="opt"><div>${x[0]}<small>${x[1]}</small></div><span class="tag on">ok</span></div>`).join(''))+act('Pedir revisão (abre a Meta)','Abrindo a Meta',1)},
+templates:{t:'Meus modelos',r:()=>sec('',li('Configuração limpa padrão','Tudo manual, sem Advantage+')+li('Teste de criativos ABO','5 anúncios, 1 conjunto')+li('Escala Cost Cap','CBO + Cost Cap'))+act('Usar modelo','Modelo aplicado na criação (simulação)')},
+'share-aud':{t:'Compartilhar público',r:()=>sec('',sel('Conta destino',['BM JZ 01 - ACC02']))+act('Compartilhar','Compartilhado (simulação)')},
+guide:{t:'Passo a passo',r:k=>{const g={pagina:['Criar página do Facebook',['Toque em Abrir a Meta abaixo','Escolha nome e categoria','Adicione foto e capa','Volte aqui e toque em Já fiz']],pagamento:['Adicionar pagamento',['Abra Configurações de pagamento','Escolha cartão, Pix ou boleto','Confirme o código do banco','Volte aqui e toque em Já fiz']],verificacao:['Verificar empresa',['Abra a Central de Segurança','Envie CNPJ ou documento','Confirme por e-mail ou telefone','Aguarde até 2 dias']]}[k];
+return `<div class="hero"><b>${g[0]}</b><span>A Meta só permite essa etapa no site dela. O app te guia.</span></div>${sec('',g[1].map((x,i)=>li(`${i+1}. ${x}`,'')).join(''))}<div class="acts"><button class="btn ghost" data-mk="Abrindo a Meta">Abrir a Meta</button><button class="btn" data-mk="Etapa marcada como feita">Já fiz</button></div>`}}
+};
 
 const SH={
-'Idade':{t:'range'},
-'Gênero':{t:'one',i:['Todos','Homens','Mulheres']},
+'Idade':{t:'range'},'Gênero':{t:'one',i:['Todos','Homens','Mulheres']},
 'Idiomas':{t:'multi',i:['Todos os idiomas','Português (Brasil)','Português (Portugal)','Inglês (todos)','Espanhol (todos)','Francês','Alemão','Italiano']},
-'Excluir públicos':{t:'multi',i:['Compradores 180d','Visitou checkout 30d','Engajou Instagram 365d','LAL 1% compradores']},
-'Incluir públicos':{t:'multi',i:['Compradores 180d','Visitou checkout 30d','Engajou Instagram 365d','LAL 1% compradores']},
-'Interesses':{t:'multi',s:1,i:['Aprendizado de idiomas','Língua inglesa','Viagens internacionais','Educação online','Duolingo','Intercâmbio','Netflix','Empreendedorismo']},
+'Excluir públicos':{t:'multi',i:auds.map(x=>x[0])},'Incluir públicos':{t:'multi',i:auds.map(x=>x[0])},
+'Interesses':{t:'multi',s:1,i:['Aprendizado de idiomas','Língua inglesa','Viagens internacionais','Educação online','Intercâmbio','Empreendedorismo','Compradores engajados','Viajantes frequentes']},
 'Localização':{t:'multi',s:1,i:['Brasil','Portugal','Estados Unidos','Mundo todo','América Latina','Europa','São Paulo (estado)','Excluir: Brasil']},
 'Filtros':{t:'multi',i:['Ativas','Pausadas','Com gasto','Em aprendizado','Com erro','Nome contém GRP ENG']},
-'Colunas':{t:'multi',i:['Gasto','Compras','CPA','ROAS','CPM','CTR (link)','Custo por IC','Frequência','Hook rate','ThruPlay','Alcance','Orçamento']},
+'Colunas':{t:'one',i:['Desempenho','Vendas','Vídeo','Entrega','Personalizada']},'Ordenar':{t:'one',i:['Gasto','CPA','Compras','ROAS','Nome']},
 'Personalizado':{t:'one',i:['Hoje','Ontem','Últimos 3 dias','Últimos 14 dias','Este mês','Mês passado','Máximo']},
 'Editar orçamento':{t:'one',i:['+10%','+20%','+30%','-20%','Definir valor exato']},
 'Trocar lance':{t:'one',i:['Maior volume (padrão)','Cost Cap','Bid Cap','ROAS mínimo']},
-'Duplicar':{t:'one',i:['1 cópia','2 cópias','5 cópias','Duplicar para outra conta']},
-'Regras':{t:'multi',i:['Pausar se CPA > US$ 15','Subir 20% se ROAS > 1,5','Avisar se gastar US$ 50 sem venda']},
-'Excluir':{t:'one',i:['Sim, excluir campanha','Não, só pausar']}};
-let cur=null;
-const sh=document.createElement('div');sh.id='sheet';sh.hidden=true;document.body.append(sh);
+'Duplicar':{t:'one',i:['1 cópia','2 cópias','5 cópias','Para outra conta']},
+'Regras':{t:'multi',i:['Pausar se CPA > US$ 15','Subir 20% se ROAS > 1,5','Avisar se gastar US$ 20 sem venda']},
+'Excluir':{t:'one',i:['Sim, excluir','Não, só pausar']},'Bloqueio':{t:'one',i:['Inventário expandido (padrão)','Inventário moderado','Inventário limitado']},
+'Ativos':{t:'multi',i:['Todas as contas','BM DOL01','BM JZ 01 - ACC02','Pixel GRP ENG','Página GRP ENG']},
+'Conta de anúncio':{t:'one',i:['BM DOL01','BM JZ 01 - ACC02']}};
+
+const T=[['camp','Campanhas'],['add','Criar'],['rep','Relatórios'],['aud','Ativos'],['more','Conta']];
+let tab='camp',stack=[];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
+function render(){const top=stack[stack.length-1];let h,t;
+if(top){const[k,...a]=top.split(':');const d=D[k]||V[k];h=d.r(a.join(':'));t=d.t}else{h=V[tab].r();t=V[tab].t}
+$('#m').innerHTML=h;$('#ttl').textContent=t;$('#back').hidden=!(stack.length||(tab=='add'&&step>0));
+$('#tabs').innerHTML=T.map(x=>`<button data-t="${x[0]}" class="${x[0]==tab?'on':''}">${svg(P[x[0]])}${x[1]}</button>`).join('');$('#m').scrollTop=0}
+const go=k=>{stack.push(k);render()};
+let cur=null;const sh=$('#sheet');
 function openSheet(k,btn){const d=SH[k];cur={k,btn,d};
-let body=d.t=='range'?`<label class="f">Idade mínima</label><select id="amin">${Array.from({length:48},(_,i)=>`<option ${i==0?'selected':''}>${i+18}</option>`).join('')}</select><label class="f">Idade máxima</label><select id="amax">${Array.from({length:48},(_,i)=>`<option ${i==47?'selected':''}>${i+18==65?'65+':i+18}</option>`).join('')}</select>`
+const body=d.t=='range'?`<label class="f">Idade mínima</label><select id="amin">${Array.from({length:48},(_,i)=>`<option>${i+18}</option>`).join('')}</select><label class="f">Idade máxima</label><select id="amax">${Array.from({length:48},(_,i)=>`<option ${i==47?'selected':''}>${i==47?'65+':i+18}</option>`).join('')}</select>`
 :(d.s?`<input class="i" id="shq" placeholder="Pesquisar" style="margin-bottom:8px">`:'')+d.i.map((x,i)=>`<label class="opt sh-o"><div>${x}</div><input type="${d.t=='one'?'radio':'checkbox'}" name="sho" value="${x}" ${i==0&&d.t=='one'?'checked':''}></label>`).join('');
 sh.innerHTML=`<div class="sh-bg" data-close></div><div class="sh-p" role="dialog" aria-label="${k}"><div class="sh-h"><b>${k}</b><button class="back" data-close aria-label="Fechar">✕</button></div><div class="sh-b">${body}</div><div class="acts"><button class="btn ghost" data-close>Cancelar</button><button class="btn" id="shok">Aplicar</button></div></div>`;sh.hidden=false}
 sh.addEventListener('input',e=>{if(e.target.id=='shq'){const q=e.target.value.toLowerCase();sh.querySelectorAll('.sh-o').forEach(o=>o.hidden=!o.textContent.toLowerCase().includes(q))}});
 sh.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('[data-close]')){sh.hidden=true;return}
 if(e.target.id=='shok'){const{k,btn,d}=cur;let v;
 if(d.t=='range')v=`${$('#amin').value} a ${$('#amax').value}`;else{v=[...sh.querySelectorAll('input[name=sho]:checked')].map(x=>x.value);v=v.length>2?v.slice(0,2).join(', ')+` +${v.length-2}`:v.join(', ')||'Nenhum'}
-if(btn.dataset.sh){btn.textContent=k=='Excluir públicos'||k=='Incluir públicos'||k=='Interesses'?`${k}: ${v}`:v;btn.classList.add('on')}
+if(btn&&btn.dataset.sh&&!btn.closest('.chips')||btn&&['Idade','Gênero','Idiomas'].includes(k)){btn.textContent=k=='Conta de anúncio'?v+' ▾':v}
 sh.hidden=true;toast(`${k}: ${v}`)}});
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('#sheet')||t.closest('.tg'))return;
+const b=t.closest('[data-t]');if(b){tab=b.dataset.t;stack=[];render();return}
+const sb=t.closest('[data-sh]');if(sb&&SH[sb.dataset.sh]){openSheet(sb.dataset.sh,sb);return}
+const g=t.closest('[data-go]');if(g){const k=g.dataset.go;if(k.startsWith('add')){tab='add';stack=[];render()}else go(k);return}
+if(t.id=='back'){if(stack.length)stack.pop();else if(step>0)step--;render();return}
+const st=t.closest('[data-step]');if(st){step=+st.dataset.step;render();return}
+if(t.id=='next'){if(step==3){step=0;tab='camp';toast('Campanha publicada (simulação)')}else step++;render();return}
+if(t.id=='prev'){step--;render();return}
+const mk=t.closest('[data-mk]');if(mk&&mk.dataset.mk){toast(mk.dataset.mk);return}
+const c=t.closest('.chips button');if(c){c.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));c.classList.add('on')}});
+document.addEventListener('change',e=>{const id=e.target.id;
+if(/^c\d+$/.test(id)){camps[+id.slice(1)].on=e.target.checked;toast(e.target.checked?'Campanha ativada':'Campanha pausada');render()}
+if(id=='clean'&&e.target.checked){document.querySelectorAll('#adv,#det,#lal,#advp,#p7,#p8,#p9,#p10,#p11,'+Array.from({length:13},(_,i)=>'#e'+i).join(',')).forEach(x=>x.checked=false);toast('Tudo que a Meta liga sozinha foi desligado')}
+if(e.target.type=='file'&&e.target.files.length)toast(e.target.files.length+' arquivo(s) prontos para enviar (simulação)')});
+document.addEventListener('input',e=>{if(e.target.id=='lr')$('#lv').textContent=e.target.value});
 render();
 }
 </script></body></html>
